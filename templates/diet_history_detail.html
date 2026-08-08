@@ -1,0 +1,1318 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Diet Plan Details | AI Healthcare Assistant</title>
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+        }
+
+
+        body {
+
+            margin: 0;
+
+            font-family: Arial, sans-serif;
+
+            background: #f5f9fc;
+
+            color: #1f2937;
+        }
+
+
+        /* ==========================================
+           Navbar
+        ========================================== */
+
+        .navbar {
+
+            height: 70px;
+
+            background: white;
+
+            border-bottom: 1px solid #e5e7eb;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: space-between;
+
+            padding: 0 6%;
+        }
+
+
+        .brand {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 10px;
+
+            font-size: 20px;
+
+            font-weight: 700;
+
+            color: #2563eb;
+        }
+
+
+        .brand-icon {
+
+            font-size: 30px;
+        }
+
+
+        .dashboard-link {
+
+            text-decoration: none;
+
+            color: #374151;
+
+            padding: 9px 15px;
+
+            border: 1px solid #dbe3ea;
+
+            border-radius: 8px;
+
+            font-size: 14px;
+
+            font-weight: 600;
+        }
+
+
+        .dashboard-link:hover {
+
+            color: #2563eb;
+
+            border-color: #2563eb;
+        }
+
+
+        /* ==========================================
+           Main
+        ========================================== */
+
+        .main {
+
+            width: 92%;
+
+            max-width: 1100px;
+
+            margin: auto;
+
+            padding: 40px 0 60px;
+        }
+
+
+        /* ==========================================
+           Header
+        ========================================== */
+
+        .detail-header {
+
+            text-align: center;
+
+            margin-bottom: 30px;
+        }
+
+
+        .detail-icon {
+
+            width: 85px;
+
+            height: 85px;
+
+            margin: 0 auto 18px;
+
+            border-radius: 22px;
+
+            background: #dcfce7;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            font-size: 48px;
+        }
+
+
+        .detail-header h1 {
+
+            margin: 0 0 10px;
+
+            font-size: 34px;
+        }
+
+
+        .detail-header p {
+
+            margin: 6px 0;
+
+            color: #6b7280;
+
+            line-height: 1.5;
+        }
+
+
+        .user-name {
+
+            color: #2563eb;
+
+            font-weight: 600;
+        }
+
+
+        /* ==========================================
+           Cards
+        ========================================== */
+
+        .detail-card {
+
+            background: white;
+
+            border: 1px solid #e5e7eb;
+
+            border-radius: 16px;
+
+            padding: 25px;
+
+            margin-bottom: 20px;
+
+            box-shadow:
+                0 6px 20px rgba(
+                    0,
+                    0,
+                    0,
+                    0.03
+                );
+        }
+
+
+        .card-heading {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 10px;
+
+            margin-bottom: 20px;
+
+            padding-bottom: 13px;
+
+            border-bottom: 1px solid #e5e7eb;
+        }
+
+
+        .card-heading-icon {
+
+            font-size: 27px;
+        }
+
+
+        .card-heading h2 {
+
+            margin: 0;
+
+            font-size: 21px;
+        }
+
+
+        /* ==========================================
+           Personal Details
+        ========================================== */
+
+        .detail-grid {
+
+            display: grid;
+
+            grid-template-columns:
+                repeat(3, 1fr);
+
+            gap: 15px;
+        }
+
+
+        .detail-item {
+
+            background: #f8fafc;
+
+            border: 1px solid #e5e7eb;
+
+            border-radius: 11px;
+
+            padding: 17px;
+        }
+
+
+        .detail-label {
+
+            color: #6b7280;
+
+            font-size: 12px;
+
+            margin-bottom: 7px;
+        }
+
+
+        .detail-value {
+
+            font-size: 16px;
+
+            font-weight: 600;
+
+            color: #374151;
+
+            line-height: 1.4;
+        }
+
+
+        /* ==========================================
+           Nutrition
+        ========================================== */
+
+        .nutrition-grid {
+
+            display: grid;
+
+            grid-template-columns: 1fr 1fr;
+
+            gap: 18px;
+        }
+
+
+        .nutrition-card {
+
+            padding: 25px;
+
+            border-radius: 14px;
+
+            text-align: center;
+        }
+
+
+        .calorie-card {
+
+            background: #fff7ed;
+
+            border: 1px solid #fed7aa;
+        }
+
+
+        .protein-card {
+
+            background: #eff6ff;
+
+            border: 1px solid #dbeafe;
+        }
+
+
+        .nutrition-icon {
+
+            font-size: 40px;
+
+            margin-bottom: 8px;
+        }
+
+
+        .nutrition-label {
+
+            color: #6b7280;
+
+            font-size: 13px;
+
+            margin-bottom: 8px;
+        }
+
+
+        .big-number {
+
+            font-size: 30px;
+
+            font-weight: 700;
+        }
+
+
+        .calorie-card .big-number {
+
+            color: #ea580c;
+        }
+
+
+        .protein-card .big-number {
+
+            color: #2563eb;
+        }
+
+
+        .unit {
+
+            font-size: 13px;
+
+            color: #6b7280;
+
+            font-weight: normal;
+        }
+
+
+        /* ==========================================
+           Meal Plan
+        ========================================== */
+
+        .meal {
+
+            display: grid;
+
+            grid-template-columns: 140px 1fr;
+
+            gap: 18px;
+
+            padding: 18px 0;
+
+            border-bottom: 1px solid #eeeeee;
+        }
+
+
+        .meal:last-child {
+
+            border-bottom: none;
+
+            padding-bottom: 0;
+        }
+
+
+        .meal-name {
+
+            font-weight: 700;
+
+            color: #374151;
+        }
+
+
+        .meal-content {
+
+            color: #4b5563;
+
+            line-height: 1.7;
+        }
+
+
+        /* ==========================================
+           Exercise
+        ========================================== */
+
+        .exercise-list {
+
+            list-style: none;
+
+            padding: 0;
+
+            margin: 0;
+        }
+
+
+        .exercise-list li {
+
+            display: flex;
+
+            gap: 10px;
+
+            padding: 13px 0;
+
+            border-bottom: 1px solid #eeeeee;
+
+            color: #4b5563;
+
+            line-height: 1.5;
+        }
+
+
+        .exercise-list li:last-child {
+
+            border-bottom: none;
+        }
+
+
+        .exercise-list li::before {
+
+            content: "✓";
+
+            color: #16a34a;
+
+            font-weight: 700;
+
+            flex-shrink: 0;
+        }
+
+
+        /* ==========================================
+           Important Box
+        ========================================== */
+
+        .info-box {
+
+            background: #fff7ed;
+
+            border: 1px solid #fed7aa;
+
+            color: #92400e;
+
+            padding: 20px;
+
+            border-radius: 12px;
+
+            line-height: 1.7;
+
+            font-size: 14px;
+        }
+
+
+        .info-box strong {
+
+            display: block;
+
+            margin-bottom: 8px;
+        }
+
+
+        .info-box p {
+
+            margin: 7px 0;
+        }
+
+
+        /* ==========================================
+           Navigation
+        ========================================== */
+
+        .navigation {
+
+            display: flex;
+
+            justify-content: center;
+
+            flex-wrap: wrap;
+
+            gap: 10px;
+
+            margin-top: 28px;
+        }
+
+
+        .navigation a {
+
+            display: inline-block;
+
+            padding: 11px 17px;
+
+            border: 1px solid #dbe3ea;
+
+            border-radius: 8px;
+
+            text-decoration: none;
+
+            color: #374151;
+
+            font-size: 14px;
+
+            font-weight: 600;
+        }
+
+
+        .navigation a:hover {
+
+            color: #2563eb;
+
+            border-color: #2563eb;
+        }
+
+
+        .navigation .primary {
+
+            background: #2563eb;
+
+            color: white;
+
+            border-color: #2563eb;
+        }
+
+
+        .navigation .primary:hover {
+
+            background: #1d4ed8;
+
+            color: white;
+        }
+
+
+        /* ==========================================
+           Footer
+        ========================================== */
+
+        footer {
+
+            text-align: center;
+
+            padding: 20px;
+
+            color: #6b7280;
+
+            font-size: 13px;
+        }
+
+
+        /* ==========================================
+           Responsive
+        ========================================== */
+
+        @media (max-width: 850px) {
+
+            .detail-grid {
+
+                grid-template-columns:
+                    repeat(2, 1fr);
+            }
+
+        }
+
+
+        @media (max-width: 650px) {
+
+            .navbar {
+
+                padding: 0 4%;
+            }
+
+
+            .brand {
+
+                font-size: 16px;
+            }
+
+
+            .dashboard-link {
+
+                padding: 8px 10px;
+
+                font-size: 13px;
+            }
+
+
+            .main {
+
+                width: 94%;
+
+                padding-top: 25px;
+            }
+
+
+            .detail-header h1 {
+
+                font-size: 28px;
+            }
+
+
+            .detail-card {
+
+                padding: 20px;
+            }
+
+
+            .detail-grid,
+            .nutrition-grid {
+
+                grid-template-columns: 1fr;
+            }
+
+
+            .meal {
+
+                grid-template-columns: 1fr;
+
+                gap: 6px;
+            }
+
+
+            .navigation {
+
+                flex-direction: column;
+            }
+
+
+            .navigation a {
+
+                width: 100%;
+
+                text-align: center;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<!-- ==========================================
+     Navbar
+========================================== -->
+
+<nav class="navbar">
+
+
+    <div class="brand">
+
+        <span class="brand-icon">
+            🏥
+        </span>
+
+        AI Healthcare Assistant
+
+    </div>
+
+
+    <a
+        href="{{ url_for('dashboard') }}"
+        class="dashboard-link"
+    >
+
+        ← Dashboard
+
+    </a>
+
+
+</nav>
+
+
+<!-- ==========================================
+     Main
+========================================== -->
+
+<main class="main">
+
+
+    <!-- ==========================================
+         Header
+    ========================================== -->
+
+    <div class="detail-header">
+
+
+        <div class="detail-icon">
+
+            🥗
+
+        </div>
+
+
+        <h1>
+
+            Diet Plan Details
+
+        </h1>
+
+
+        <p>
+
+            Welcome,
+
+            <span class="user-name">
+                {{ name }}
+            </span>
+
+            👋
+
+        </p>
+
+
+        <p>
+
+            Complete information about your
+            saved diet and fitness plan.
+
+        </p>
+
+
+    </div>
+
+
+    <!-- ==========================================
+         Personal Information
+    ========================================== -->
+
+    <div class="detail-card">
+
+
+        <div class="card-heading">
+
+            <span class="card-heading-icon">
+                👤
+            </span>
+
+            <h2>
+                Personal Information
+            </h2>
+
+        </div>
+
+
+        <div class="detail-grid">
+
+
+            <div class="detail-item">
+
+                <div class="detail-label">
+                    Age
+                </div>
+
+                <div class="detail-value">
+
+                    {{ record["age"] }} years
+
+                </div>
+
+            </div>
+
+
+            <div class="detail-item">
+
+                <div class="detail-label">
+                    Gender
+                </div>
+
+                <div class="detail-value">
+
+                    {{ record["gender"].title() }}
+
+                </div>
+
+            </div>
+
+
+            <div class="detail-item">
+
+                <div class="detail-label">
+                    Height
+                </div>
+
+                <div class="detail-value">
+
+                    {{ record["height"] }} cm
+
+                </div>
+
+            </div>
+
+
+            <div class="detail-item">
+
+                <div class="detail-label">
+                    Weight
+                </div>
+
+                <div class="detail-value">
+
+                    {{ record["weight"] }} kg
+
+                </div>
+
+            </div>
+
+
+            <div class="detail-item">
+
+                <div class="detail-label">
+                    Goal
+                </div>
+
+                <div class="detail-value">
+
+
+                    {% if record["goal"] == "weight_loss" %}
+
+                        📉 Weight Loss
+
+                    {% elif record["goal"] == "weight_gain" %}
+
+                        📈 Weight Gain
+
+                    {% else %}
+
+                        ⚖️ Maintain Weight
+
+                    {% endif %}
+
+
+                </div>
+
+            </div>
+
+
+            <div class="detail-item">
+
+                <div class="detail-label">
+                    Activity
+                </div>
+
+                <div class="detail-value">
+
+
+                    {% if record["activity"] == "sedentary" %}
+
+                        🪑 Work From Home
+
+                    {% elif record["activity"] == "light" %}
+
+                        🚶 Light Activity
+
+                    {% elif record["activity"] == "moderate" %}
+
+                        🏃 Moderate Activity
+
+                    {% else %}
+
+                        🏋️ Very Active
+
+                    {% endif %}
+
+
+                </div>
+
+            </div>
+
+
+            <div class="detail-item">
+
+                <div class="detail-label">
+                    Diet Type
+                </div>
+
+                <div class="detail-value">
+
+
+                    {% if record["diet_type"] == "vegetarian" %}
+
+                        🥗 Vegetarian
+
+                    {% elif record["diet_type"] == "eggetarian" %}
+
+                        🥚 Eggetarian
+
+                    {% else %}
+
+                        🍗 Non-Vegetarian
+
+                    {% endif %}
+
+
+                </div>
+
+            </div>
+
+
+            <div class="detail-item">
+
+                <div class="detail-label">
+                    Equipment
+                </div>
+
+                <div class="detail-value">
+
+                    {{ record["equipment"].replace(
+                        "_",
+                        " "
+                    ).title() }}
+
+                </div>
+
+            </div>
+
+
+            <div class="detail-item">
+
+                <div class="detail-label">
+                    Created
+                </div>
+
+                <div class="detail-value">
+
+                    {{ record["date"] }}
+
+                </div>
+
+            </div>
+
+
+        </div>
+
+    </div>
+
+
+    <!-- ==========================================
+         Nutrition Targets
+    ========================================== -->
+
+    <div class="detail-card">
+
+
+        <div class="card-heading">
+
+            <span class="card-heading-icon">
+                🔥
+            </span>
+
+            <h2>
+                Nutrition Targets
+            </h2>
+
+        </div>
+
+
+        <div class="nutrition-grid">
+
+
+            <div class="nutrition-card calorie-card">
+
+                <div class="nutrition-icon">
+                    🔥
+                </div>
+
+                <div class="nutrition-label">
+                    Daily Calories
+                </div>
+
+                <div class="big-number">
+
+                    {{ record["calories"] }}
+
+                    <span class="unit">
+                        kcal/day
+                    </span>
+
+                </div>
+
+            </div>
+
+
+            <div class="nutrition-card protein-card">
+
+                <div class="nutrition-icon">
+                    💪
+                </div>
+
+                <div class="nutrition-label">
+                    Daily Protein
+                </div>
+
+                <div class="big-number">
+
+                    {{ record["protein_min"] }}
+                    -
+                    {{ record["protein_max"] }}
+
+                    <span class="unit">
+                        g/day
+                    </span>
+
+                </div>
+
+            </div>
+
+
+        </div>
+
+    </div>
+
+
+    <!-- ==========================================
+         Daily Diet
+    ========================================== -->
+
+    <div class="detail-card">
+
+
+        <div class="card-heading">
+
+            <span class="card-heading-icon">
+                🍽️
+            </span>
+
+            <h2>
+                Suggested Daily Diet
+            </h2>
+
+        </div>
+
+
+        <div class="meal">
+
+
+            <div class="meal-name">
+
+                🌅 Breakfast
+
+            </div>
+
+
+            <div class="meal-content">
+
+                {{ diet_plan["breakfast"] }}
+
+            </div>
+
+
+        </div>
+
+
+        <div class="meal">
+
+
+            <div class="meal-name">
+
+                🍱 Lunch
+
+            </div>
+
+
+            <div class="meal-content">
+
+                {{ diet_plan["lunch"] }}
+
+            </div>
+
+
+        </div>
+
+
+        <div class="meal">
+
+
+            <div class="meal-name">
+
+                ☕ Snack
+
+            </div>
+
+
+            <div class="meal-content">
+
+                {{ diet_plan["snack"] }}
+
+            </div>
+
+
+        </div>
+
+
+        <div class="meal">
+
+
+            <div class="meal-name">
+
+                🌙 Dinner
+
+            </div>
+
+
+            <div class="meal-content">
+
+                {{ diet_plan["dinner"] }}
+
+            </div>
+
+
+        </div>
+
+
+        <div class="meal">
+
+
+            <div class="meal-name">
+
+                🥛 Bedtime
+
+            </div>
+
+
+            <div class="meal-content">
+
+                {{ diet_plan["bedtime"] }}
+
+            </div>
+
+
+        </div>
+
+
+    </div>
+
+
+    <!-- ==========================================
+         Exercise Plan
+    ========================================== -->
+
+    <div class="detail-card">
+
+
+        <div class="card-heading">
+
+            <span class="card-heading-icon">
+                🏋️
+            </span>
+
+            <h2>
+                Exercise Plan
+            </h2>
+
+        </div>
+
+
+        {% if exercise_plan %}
+
+
+            <ul class="exercise-list">
+
+
+                {% for exercise in exercise_plan %}
+
+
+                    <li>
+
+                        {{ exercise }}
+
+                    </li>
+
+
+                {% endfor %}
+
+
+            </ul>
+
+
+        {% else %}
+
+
+            <p style="color:#6b7280;">
+
+                No exercise plan available.
+
+            </p>
+
+
+        {% endif %}
+
+
+    </div>
+
+
+    <!-- ==========================================
+         Important Information
+    ========================================== -->
+
+    <div class="detail-card">
+
+
+        <div class="info-box">
+
+
+            <strong>
+
+                ⚠️ Important Information
+
+            </strong>
+
+
+            <p>
+
+                These calorie, protein, diet and
+                exercise recommendations are general
+                estimates for educational purposes.
+
+            </p>
+
+
+            <p>
+
+                Individual nutritional needs can vary.
+                For medical conditions or specific
+                dietary requirements, consult a
+                qualified healthcare professional or
+                registered dietitian.
+
+            </p>
+
+
+        </div>
+
+
+    </div>
+
+
+    <!-- ==========================================
+         Navigation
+    ========================================== -->
+
+    <div class="navigation">
+
+
+        <a
+            href="{{ url_for('diet_history') }}"
+            class="primary"
+        >
+
+            ← Back to Diet History
+
+        </a>
+
+
+        <a
+            href="{{ url_for('diet_planner') }}"
+        >
+
+            🥗 New Diet Plan
+
+        </a>
+
+
+        <a
+            href="{{ url_for('dashboard') }}"
+        >
+
+            🏠 Dashboard
+
+        </a>
+
+
+    </div>
+
+
+</main>
+
+
+<footer>
+
+    © 2026 AI Healthcare Assistant ·
+    Educational Project
+
+</footer>
+
+
+</body>
+
+</html>

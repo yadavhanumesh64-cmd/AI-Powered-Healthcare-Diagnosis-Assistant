@@ -1,0 +1,764 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Login | AI Healthcare Assistant</title>
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            font-family: Arial, sans-serif;
+            background: linear-gradient(
+                135deg,
+                #eff8ff,
+                #f8fafc
+            );
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            padding: 20px;
+        }
+
+
+        /* ==========================================
+           Main Container
+        ========================================== */
+
+        .login-container {
+
+            width: 100%;
+            max-width: 1000px;
+
+            min-height: 580px;
+
+            background: white;
+
+            border-radius: 24px;
+
+            overflow: hidden;
+
+            display: grid;
+
+            grid-template-columns: 1fr 1fr;
+
+            box-shadow:
+                0 20px 60px rgba(
+                    0,
+                    0,
+                    0,
+                    0.10
+                );
+        }
+
+
+        /* ==========================================
+           Left Section
+        ========================================== */
+
+        .welcome-section {
+
+            background: linear-gradient(
+                145deg,
+                #2563eb,
+                #1d4ed8
+            );
+
+            color: white;
+
+            padding: 55px 45px;
+
+            display: flex;
+
+            flex-direction: column;
+
+            justify-content: center;
+
+            position: relative;
+
+            overflow: hidden;
+        }
+
+
+        .welcome-section::before {
+
+            content: "";
+
+            position: absolute;
+
+            width: 250px;
+            height: 250px;
+
+            border-radius: 50%;
+
+            background: rgba(
+                255,
+                255,
+                255,
+                0.08
+            );
+
+            top: -80px;
+            right: -80px;
+        }
+
+
+        .welcome-section::after {
+
+            content: "";
+
+            position: absolute;
+
+            width: 180px;
+            height: 180px;
+
+            border-radius: 50%;
+
+            background: rgba(
+                255,
+                255,
+                255,
+                0.06
+            );
+
+            bottom: -60px;
+            left: -60px;
+        }
+
+
+        .logo-icon {
+
+            font-size: 55px;
+
+            margin-bottom: 20px;
+
+            position: relative;
+
+            z-index: 1;
+        }
+
+
+        .welcome-section h1 {
+
+            font-size: 38px;
+
+            line-height: 1.15;
+
+            margin-bottom: 18px;
+
+            position: relative;
+
+            z-index: 1;
+        }
+
+
+        .welcome-section p {
+
+            font-size: 16px;
+
+            line-height: 1.7;
+
+            opacity: 0.92;
+
+            position: relative;
+
+            z-index: 1;
+        }
+
+
+        .features {
+
+            margin-top: 30px;
+
+            position: relative;
+
+            z-index: 1;
+        }
+
+
+        .feature {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 12px;
+
+            margin-bottom: 15px;
+
+            font-size: 14px;
+        }
+
+
+        .feature-icon {
+
+            width: 32px;
+            height: 32px;
+
+            border-radius: 50%;
+
+            background: rgba(
+                255,
+                255,
+                255,
+                0.15
+            );
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+        }
+
+
+        /* ==========================================
+           Right Login Section
+        ========================================== */
+
+        .login-section {
+
+            padding: 55px 50px;
+
+            display: flex;
+
+            flex-direction: column;
+
+            justify-content: center;
+        }
+
+
+        .login-header {
+
+            margin-bottom: 30px;
+        }
+
+
+        .login-header h2 {
+
+            font-size: 32px;
+
+            color: #111827;
+
+            margin-bottom: 8px;
+        }
+
+
+        .login-header p {
+
+            color: #6b7280;
+
+            font-size: 15px;
+        }
+
+
+        /* ==========================================
+           Error
+        ========================================== */
+
+        .error-message {
+
+            background: #fef2f2;
+
+            color: #b91c1c;
+
+            border: 1px solid #fecaca;
+
+            padding: 12px 14px;
+
+            border-radius: 8px;
+
+            margin-bottom: 20px;
+
+            font-size: 14px;
+        }
+
+
+        /* ==========================================
+           Form
+        ========================================== */
+
+        .form-group {
+
+            margin-bottom: 20px;
+        }
+
+
+        .form-group label {
+
+            display: block;
+
+            margin-bottom: 8px;
+
+            color: #374151;
+
+            font-size: 14px;
+
+            font-weight: 600;
+        }
+
+
+        .form-group input {
+
+            width: 100%;
+
+            padding: 13px 14px;
+
+            border: 1px solid #d1d5db;
+
+            border-radius: 9px;
+
+            font-size: 15px;
+
+            outline: none;
+
+            transition: 0.2s;
+
+            background: #ffffff;
+        }
+
+
+        .form-group input:focus {
+
+            border-color: #2563eb;
+
+            box-shadow:
+                0 0 0 3px rgba(
+                    37,
+                    99,
+                    235,
+                    0.10
+                );
+        }
+
+
+        /* ==========================================
+           Login Button
+        ========================================== */
+
+        .login-button {
+
+            width: 100%;
+
+            padding: 14px;
+
+            border: none;
+
+            border-radius: 9px;
+
+            background: #2563eb;
+
+            color: white;
+
+            font-size: 16px;
+
+            font-weight: 600;
+
+            cursor: pointer;
+
+            transition: 0.2s;
+        }
+
+
+        .login-button:hover {
+
+            background: #1d4ed8;
+
+            transform: translateY(-1px);
+        }
+
+
+        /* ==========================================
+           Register
+        ========================================== */
+
+        .register-text {
+
+            text-align: center;
+
+            margin-top: 24px;
+
+            color: #6b7280;
+
+            font-size: 14px;
+        }
+
+
+        .register-text a {
+
+            color: #2563eb;
+
+            text-decoration: none;
+
+            font-weight: 600;
+        }
+
+
+        .register-text a:hover {
+
+            text-decoration: underline;
+        }
+
+
+        /* ==========================================
+           Home Link
+        ========================================== */
+
+        .home-link {
+
+            text-align: center;
+
+            margin-top: 18px;
+        }
+
+
+        .home-link a {
+
+            color: #6b7280;
+
+            text-decoration: none;
+
+            font-size: 14px;
+        }
+
+
+        .home-link a:hover {
+
+            color: #2563eb;
+        }
+
+
+        /* ==========================================
+           Responsive
+        ========================================== */
+
+        @media (max-width: 750px) {
+
+            .login-container {
+
+                grid-template-columns: 1fr;
+
+                max-width: 500px;
+            }
+
+
+            .welcome-section {
+
+                padding: 35px 30px;
+
+                text-align: center;
+            }
+
+
+            .welcome-section h1 {
+
+                font-size: 30px;
+            }
+
+
+            .features {
+
+                display: none;
+            }
+
+
+            .login-section {
+
+                padding: 40px 30px;
+            }
+
+        }
+
+
+        @media (max-width: 450px) {
+
+            body {
+
+                padding: 10px;
+            }
+
+
+            .login-container {
+
+                border-radius: 16px;
+            }
+
+
+            .welcome-section {
+
+                padding: 30px 22px;
+            }
+
+
+            .login-section {
+
+                padding: 35px 22px;
+            }
+
+
+            .login-header h2 {
+
+                font-size: 27px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<div class="login-container">
+
+
+    <!-- ==========================================
+         Welcome Section
+    ========================================== -->
+
+    <section class="welcome-section">
+
+
+        <div class="logo-icon">
+
+            🏥
+
+        </div>
+
+
+        <h1>
+
+            AI Healthcare
+            Assistant
+
+        </h1>
+
+
+        <p>
+
+            Your smart companion for AI-powered
+            symptom analysis, personalized nutrition,
+            and fitness planning.
+
+        </p>
+
+
+        <div class="features">
+
+
+            <div class="feature">
+
+                <span class="feature-icon">
+                    🩺
+                </span>
+
+                <span>
+                    AI-powered symptom analysis
+                </span>
+
+            </div>
+
+
+            <div class="feature">
+
+                <span class="feature-icon">
+                    🥗
+                </span>
+
+                <span>
+                    Personalized diet planning
+                </span>
+
+            </div>
+
+
+            <div class="feature">
+
+                <span class="feature-icon">
+                    🏋️
+                </span>
+
+                <span>
+                    Fitness recommendations
+                </span>
+
+            </div>
+
+
+            <div class="feature">
+
+                <span class="feature-icon">
+                    📋
+                </span>
+
+                <span>
+                    Save your health history
+                </span>
+
+            </div>
+
+
+        </div>
+
+
+    </section>
+
+
+    <!-- ==========================================
+         Login Section
+    ========================================== -->
+
+    <section class="login-section">
+
+
+        <div class="login-header">
+
+            <h2>
+                Welcome Back
+            </h2>
+
+            <p>
+                Login to access your healthcare dashboard.
+            </p>
+
+        </div>
+
+
+        <!-- ==========================================
+             Error Message
+        ========================================== -->
+
+        {% if error %}
+
+        <div class="error-message">
+
+            ⚠️ {{ error }}
+
+        </div>
+
+        {% endif %}
+
+
+        <!-- ==========================================
+             Login Form
+        ========================================== -->
+
+        <form method="POST">
+
+
+            <!-- Email -->
+
+            <div class="form-group">
+
+                <label for="email">
+                    Email Address
+                </label>
+
+                <input
+                    type="email"
+                    id="email"
+                    name="email"
+                    placeholder="Enter your email"
+                    autocomplete="email"
+                    required
+                >
+
+            </div>
+
+
+            <!-- Password -->
+
+            <div class="form-group">
+
+                <label for="password">
+                    Password
+                </label>
+
+                <input
+                    type="password"
+                    id="password"
+                    name="password"
+                    placeholder="Enter your password"
+                    autocomplete="current-password"
+                    required
+                >
+
+            </div>
+
+
+            <!-- Login -->
+
+            <button
+                type="submit"
+                class="login-button"
+            >
+
+                Login to Dashboard →
+
+            </button>
+
+
+        </form>
+
+
+        <!-- ==========================================
+             Register
+        ========================================== -->
+
+        <p class="register-text">
+
+            Don't have an account?
+
+            <a
+                href="{{ url_for('register') }}"
+            >
+
+                Create Account
+
+            </a>
+
+        </p>
+
+
+        <!-- ==========================================
+             Home
+        ========================================== -->
+
+        <div class="home-link">
+
+            <a
+                href="{{ url_for('home') }}"
+            >
+
+                ← Back to Home
+
+            </a>
+
+        </div>
+
+
+    </section>
+
+
+</div>
+
+
+</body>
+
+</html>

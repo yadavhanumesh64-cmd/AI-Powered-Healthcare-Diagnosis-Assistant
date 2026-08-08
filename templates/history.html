@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Diagnosis History</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+    <style>
+
+        .history-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .table-wrapper {
+            width: 100%;
+            overflow-x: auto;
+        }
+
+        .history-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        .history-table th,
+        .history-table td {
+            padding: 14px 12px;
+            border-bottom: 1px solid #e5e7eb;
+            text-align: left;
+        }
+
+        .history-table th {
+            background: #f4f8fb;
+            font-weight: 600;
+        }
+
+        .history-table tr:hover {
+            background: #fafafa;
+        }
+
+        .disease-link {
+            text-decoration: none;
+            color: #2563eb;
+            font-weight: 600;
+        }
+
+        .disease-link:hover {
+            text-decoration: underline;
+        }
+
+        .action-button {
+            display: inline-block;
+            padding: 7px 11px;
+            border-radius: 7px;
+            text-decoration: none;
+            border: none;
+            cursor: pointer;
+            font-size: 13px;
+            margin: 2px;
+        }
+
+        .pdf-button {
+            background: #e0f2fe;
+            color: #0369a1;
+        }
+
+        .delete-button {
+            background: #fee2e2;
+            color: #b91c1c;
+        }
+
+        .empty-history {
+            text-align: center;
+            padding: 50px 20px;
+            color: #6b7280;
+        }
+
+        .empty-icon {
+            font-size: 55px;
+            margin-bottom: 15px;
+        }
+
+        .navigation {
+            text-align: center;
+            margin-top: 30px;
+        }
+
+        .navigation a {
+            display: inline-block;
+            padding: 10px 16px;
+            margin: 5px;
+            border: 1px solid #e5e7eb;
+            border-radius: 8px;
+            text-decoration: none;
+        }
+
+        @media (max-width: 700px) {
+
+            .history-table th,
+            .history-table td {
+                padding: 10px 8px;
+                font-size: 13px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+<div class="container">
+
+    <div class="card">
+
+
+        <!-- ==========================================
+             Header
+        ========================================== -->
+
+        <div class="history-header">
+
+            <h1 class="title">
+                📋 Diagnosis History
+            </h1>
+
+            <p class="subtitle">
+                {{ name }}
+            </p>
+
+            <p style="color:#6b7280;">
+                Click on a disease name to view
+                complete diagnosis details.
+            </p>
+
+        </div>
+
+
+        {% if history %}
+
+
+        <!-- ==========================================
+             History Table
+        ========================================== -->
+
+        <div class="table-wrapper">
+
+            <table class="history-table">
+
+                <thead>
+
+                    <tr>
+
+                        <th>
+                            Disease
+                        </th>
+
+                        <th>
+                            Confidence
+                        </th>
+
+                        <th>
+                            Date
+                        </th>
+
+                        <th>
+                            Actions
+                        </th>
+
+                    </tr>
+
+                </thead>
+
+
+                <tbody>
+
+                {% for record in history %}
+
+                    <tr>
+
+
+                        <!-- ==================================
+                             Disease
+                        =================================== -->
+
+                        <td>
+
+                            <a
+                                href="{{ url_for(
+                                    'diagnosis_detail',
+                                    history_id=record['id']
+                                ) }}"
+                                class="disease-link"
+                            >
+
+                                🩺
+                                {{ record["disease"] }}
+
+                            </a>
+
+                        </td>
+
+
+                        <!-- ==================================
+                             Confidence
+                        =================================== -->
+
+                        <td>
+
+                            {{ record["confidence"] }}%
+
+                        </td>
+
+
+                        <!-- ==================================
+                             Date
+                        =================================== -->
+
+                        <td>
+
+                            {{ record["date"] }}
+
+                        </td>
+
+
+                        <!-- ==================================
+                             Actions
+                        =================================== -->
+
+                        <td>
+
+
+                            <!-- PDF -->
+
+                            <a
+                                href="{{ url_for(
+                                    'download_history_report',
+                                    history_id=record['id']
+                                ) }}"
+                                class="action-button pdf-button"
+                            >
+
+                                📄 PDF
+
+                            </a>
+
+
+                            <!-- Delete -->
+
+                            <form
+                                action="{{ url_for(
+                                    'delete_history',
+                                    history_id=record['id']
+                                ) }}"
+                                method="POST"
+                                style="display:inline;"
+                                onsubmit="
+                                    return confirm(
+                                        'Are you sure you want to delete this diagnosis record?'
+                                    );
+                                "
+                            >
+
+                                <button
+                                    type="submit"
+                                    class="action-button delete-button"
+                                >
+
+                                    🗑️ Delete
+
+                                </button>
+
+                            </form>
+
+
+                        </td>
+
+
+                    </tr>
+
+                {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+
+        {% else %}
+
+
+        <!-- ==========================================
+             Empty History
+        ========================================== -->
+
+        <div class="empty-history">
+
+            <div class="empty-icon">
+                📋
+            </div>
+
+            <h2>
+                No Diagnosis History
+            </h2>
+
+            <p>
+                You haven't completed any diagnosis yet.
+            </p>
+
+            <br>
+
+            <a
+                href="{{ url_for('diagnosis') }}"
+            >
+
+                🩺 Start Your First Diagnosis
+
+            </a>
+
+        </div>
+
+
+        {% endif %}
+
+
+        <!-- ==========================================
+             Navigation
+        ========================================== -->
+
+        <div class="navigation">
+
+            <a
+                href="{{ url_for('diagnosis') }}"
+            >
+
+                🩺 New Diagnosis
+
+            </a>
+
+
+            <a
+                href="{{ url_for('dashboard') }}"
+            >
+
+                🏠 Dashboard
+
+            </a>
+
+        </div>
+
+
+    </div>
+
+</div>
+
+
+</body>
+
+</html>

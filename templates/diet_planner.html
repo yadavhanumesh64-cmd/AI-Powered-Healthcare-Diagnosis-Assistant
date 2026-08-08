@@ -1,0 +1,2107 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Diet & Fitness Planner | AI Healthcare Assistant</title>
+
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+        }
+
+
+        body {
+
+            margin: 0;
+
+            font-family: Arial, sans-serif;
+
+            background: #f5f9fc;
+
+            color: #1f2937;
+        }
+
+
+        /* ==========================================
+           Navbar
+        ========================================== */
+
+        .navbar {
+
+            height: 70px;
+
+            background: white;
+
+            border-bottom: 1px solid #e5e7eb;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: space-between;
+
+            padding: 0 6%;
+        }
+
+
+        .brand {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 10px;
+
+            font-size: 20px;
+
+            font-weight: 700;
+
+            color: #2563eb;
+        }
+
+
+        .brand-icon {
+
+            font-size: 30px;
+        }
+
+
+        .dashboard-link {
+
+            text-decoration: none;
+
+            color: #374151;
+
+            padding: 9px 15px;
+
+            border: 1px solid #dbe3ea;
+
+            border-radius: 8px;
+
+            font-size: 14px;
+
+            font-weight: 600;
+        }
+
+
+        .dashboard-link:hover {
+
+            color: #2563eb;
+
+            border-color: #2563eb;
+        }
+
+
+        /* ==========================================
+           Main
+        ========================================== */
+
+        .main {
+
+            width: 90%;
+
+            max-width: 1100px;
+
+            margin: auto;
+
+            padding: 40px 0 60px;
+        }
+
+
+        /* ==========================================
+           Header
+        ========================================== */
+
+        .planner-header {
+
+            text-align: center;
+
+            margin-bottom: 30px;
+        }
+
+
+        .planner-icon {
+
+            width: 85px;
+
+            height: 85px;
+
+            margin: 0 auto 18px;
+
+            border-radius: 22px;
+
+            background: #dcfce7;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            font-size: 48px;
+        }
+
+
+        .planner-header h1 {
+
+            margin: 0 0 10px;
+
+            font-size: 34px;
+        }
+
+
+        .planner-header p {
+
+            margin: 6px 0;
+
+            color: #6b7280;
+
+            line-height: 1.5;
+        }
+
+
+        .user-name {
+
+            color: #2563eb;
+
+            font-weight: 600;
+        }
+
+
+        /* ==========================================
+           Main Card
+        ========================================== */
+
+        .planner-card {
+
+            background: white;
+
+            border: 1px solid #e5e7eb;
+
+            border-radius: 20px;
+
+            padding: 30px;
+
+            box-shadow:
+                0 8px 25px rgba(
+                    0,
+                    0,
+                    0,
+                    0.04
+                );
+        }
+
+
+        /* ==========================================
+           Error
+        ========================================== */
+
+        .error-box {
+
+            background: #fef2f2;
+
+            border: 1px solid #fecaca;
+
+            color: #b91c1c;
+
+            padding: 13px 15px;
+
+            border-radius: 9px;
+
+            margin-bottom: 22px;
+
+            font-size: 14px;
+        }
+
+
+        /* ==========================================
+           Section Header
+        ========================================== */
+
+        .form-section {
+
+            margin-bottom: 30px;
+        }
+
+
+        .section-heading {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 10px;
+
+            margin-bottom: 18px;
+
+            padding-bottom: 12px;
+
+            border-bottom: 1px solid #e5e7eb;
+        }
+
+
+        .section-heading-icon {
+
+            font-size: 25px;
+        }
+
+
+        .section-heading h2 {
+
+            margin: 0;
+
+            font-size: 20px;
+        }
+
+
+        .section-heading p {
+
+            margin: 3px 0 0;
+
+            color: #6b7280;
+
+            font-size: 13px;
+        }
+
+
+        /* ==========================================
+           Form
+        ========================================== */
+
+        .planner-form {
+
+            display: grid;
+
+            grid-template-columns:
+                repeat(2, 1fr);
+
+            gap: 20px;
+        }
+
+
+        .form-group {
+
+            display: flex;
+
+            flex-direction: column;
+        }
+
+
+        .form-group label {
+
+            font-weight: 600;
+
+            font-size: 14px;
+
+            color: #374151;
+
+            margin-bottom: 8px;
+        }
+
+
+        .form-group input,
+        .form-group select {
+
+            width: 100%;
+
+            padding: 13px 14px;
+
+            border: 1px solid #d1d5db;
+
+            border-radius: 9px;
+
+            font-size: 15px;
+
+            background: white;
+
+            outline: none;
+
+            transition: 0.2s;
+        }
+
+
+        .form-group input:focus,
+        .form-group select:focus {
+
+            border-color: #2563eb;
+
+            box-shadow:
+                0 0 0 3px rgba(
+                    37,
+                    99,
+                    235,
+                    0.10
+                );
+        }
+
+
+        .input-help {
+
+            margin-top: 5px;
+
+            color: #9ca3af;
+
+            font-size: 12px;
+        }
+
+
+        .full-width {
+
+            grid-column: 1 / -1;
+        }
+
+
+        /* ==========================================
+           Goal Cards
+        ========================================== */
+
+        .goal-options {
+
+            display: grid;
+
+            grid-template-columns:
+                repeat(3, 1fr);
+
+            gap: 12px;
+
+            grid-column: 1 / -1;
+        }
+
+
+        .goal-option {
+
+            position: relative;
+        }
+
+
+        .goal-option input {
+
+            position: absolute;
+
+            opacity: 0;
+
+            pointer-events: none;
+        }
+
+
+        .goal-label {
+
+            display: block;
+
+            padding: 17px;
+
+            border: 1px solid #e5e7eb;
+
+            border-radius: 11px;
+
+            text-align: center;
+
+            cursor: pointer;
+
+            transition: 0.2s;
+
+            background: white;
+        }
+
+
+        .goal-label:hover {
+
+            border-color: #bfdbfe;
+
+            background: #f8fafc;
+        }
+
+
+        .goal-option input:checked
+        + .goal-label {
+
+            border-color: #2563eb;
+
+            background: #eff6ff;
+
+            color: #1d4ed8;
+
+            font-weight: 600;
+        }
+
+
+        .goal-icon {
+
+            display: block;
+
+            font-size: 28px;
+
+            margin-bottom: 7px;
+        }
+
+
+        /* ==========================================
+           Calculate Button
+        ========================================== */
+
+        .calculate-area {
+
+            grid-column: 1 / -1;
+
+            margin-top: 5px;
+        }
+
+
+        .calculate-button {
+
+            width: 100%;
+
+            padding: 15px;
+
+            border: none;
+
+            border-radius: 10px;
+
+            background: #2563eb;
+
+            color: white;
+
+            font-size: 17px;
+
+            font-weight: 600;
+
+            cursor: pointer;
+
+            transition: 0.2s;
+        }
+
+
+        .calculate-button:hover {
+
+            background: #1d4ed8;
+
+            transform: translateY(-1px);
+        }
+
+
+        .calculate-button:disabled {
+
+            opacity: 0.7;
+
+            cursor: not-allowed;
+
+            transform: none;
+        }
+
+
+        .loading {
+
+            display: none;
+
+            text-align: center;
+
+            margin-top: 12px;
+
+            color: #2563eb;
+
+            font-size: 13px;
+
+        }
+
+
+        .spinner {
+
+            display: inline-block;
+
+            width: 17px;
+
+            height: 17px;
+
+            border: 3px solid #dbeafe;
+
+            border-top-color: #2563eb;
+
+            border-radius: 50%;
+
+            animation: spin 0.8s linear infinite;
+
+            vertical-align: middle;
+
+            margin-right: 6px;
+        }
+
+
+        @keyframes spin {
+
+            to {
+                transform: rotate(360deg);
+            }
+
+        }
+
+
+        /* ==========================================
+           Result Section
+        ========================================== */
+
+        .result-section {
+
+            margin-top: 40px;
+
+            padding-top: 35px;
+
+            border-top: 1px solid #e5e7eb;
+        }
+
+
+        .result-title {
+
+            text-align: center;
+
+            margin-bottom: 25px;
+        }
+
+
+        .result-title h2 {
+
+            margin: 0 0 8px;
+
+            font-size: 26px;
+        }
+
+
+        .result-title p {
+
+            margin: 0;
+
+            color: #6b7280;
+
+            font-size: 14px;
+        }
+
+
+        /* ==========================================
+           Result Cards
+        ========================================== */
+
+        .result-cards {
+
+            display: grid;
+
+            grid-template-columns:
+                1fr 1fr;
+
+            gap: 18px;
+
+            margin-bottom: 20px;
+        }
+
+
+        .result-card {
+
+            padding: 25px;
+
+            border: 1px solid #e5e7eb;
+
+            border-radius: 15px;
+
+            text-align: center;
+
+            background: #ffffff;
+        }
+
+
+        .result-card.calories {
+
+            background: #fff7ed;
+
+            border-color: #fed7aa;
+        }
+
+
+        .result-card.protein {
+
+            background: #eff6ff;
+
+            border-color: #dbeafe;
+        }
+
+
+        .result-card .icon {
+
+            font-size: 40px;
+
+            margin-bottom: 7px;
+        }
+
+
+        .result-card h3 {
+
+            margin: 7px 0 10px;
+
+            font-size: 17px;
+        }
+
+
+        .result-number {
+
+            font-size: 32px;
+
+            font-weight: 700;
+
+            color: #2563eb;
+        }
+
+
+        .result-unit {
+
+            font-size: 14px;
+
+            font-weight: normal;
+
+            color: #6b7280;
+        }
+
+
+        /* ==========================================
+           User Summary
+        ========================================== */
+
+        .summary-grid {
+
+            display: grid;
+
+            grid-template-columns:
+                repeat(4, 1fr);
+
+            gap: 12px;
+
+            margin-top: 20px;
+
+            margin-bottom: 25px;
+        }
+
+
+        .summary-item {
+
+            padding: 15px;
+
+            background: #f8fafc;
+
+            border-radius: 10px;
+
+            border: 1px solid #e5e7eb;
+        }
+
+
+        .summary-label {
+
+            color: #6b7280;
+
+            font-size: 12px;
+
+            margin-bottom: 6px;
+        }
+
+
+        .summary-value {
+
+            font-size: 15px;
+
+            font-weight: 600;
+
+            color: #374151;
+        }
+
+
+        /* ==========================================
+           Plan Section
+        ========================================== */
+
+        .plan-section {
+
+            margin-top: 25px;
+
+            padding: 25px;
+
+            border: 1px solid #e5e7eb;
+
+            border-radius: 15px;
+
+            background: white;
+        }
+
+
+        .plan-heading {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 10px;
+
+            margin-bottom: 20px;
+        }
+
+
+        .plan-heading h2 {
+
+            margin: 0;
+
+            font-size: 21px;
+        }
+
+
+        .plan-heading span {
+
+            font-size: 28px;
+        }
+
+
+        /* ==========================================
+           Meals
+        ========================================== */
+
+        .meal {
+
+            display: grid;
+
+            grid-template-columns: 120px 1fr;
+
+            gap: 15px;
+
+            padding: 17px 0;
+
+            border-bottom: 1px solid #eeeeee;
+        }
+
+
+        .meal:last-child {
+
+            border-bottom: none;
+        }
+
+
+        .meal-name {
+
+            font-weight: 700;
+
+            color: #374151;
+        }
+
+
+        .meal-content {
+
+            color: #4b5563;
+
+            line-height: 1.6;
+        }
+
+
+        /* ==========================================
+           Exercise
+        ========================================== */
+
+        .exercise-list {
+
+            list-style: none;
+
+            padding: 0;
+
+            margin: 0;
+        }
+
+
+        .exercise-list li {
+
+            display: flex;
+
+            gap: 10px;
+
+            padding: 13px 0;
+
+            border-bottom: 1px solid #eeeeee;
+
+            color: #4b5563;
+
+            line-height: 1.5;
+        }
+
+
+        .exercise-list li:last-child {
+
+            border-bottom: none;
+        }
+
+
+        .exercise-list li::before {
+
+            content: "✓";
+
+            color: #16a34a;
+
+            font-weight: 700;
+
+            flex-shrink: 0;
+        }
+
+
+        /* ==========================================
+           Info / Disclaimer
+        ========================================== */
+
+        .info-box {
+
+            margin-top: 25px;
+
+            padding: 19px;
+
+            border-radius: 11px;
+
+            background: #f8fafc;
+
+            border: 1px solid #e5e7eb;
+
+            color: #4b5563;
+
+            line-height: 1.6;
+
+            font-size: 14px;
+        }
+
+
+        .info-box strong {
+
+            color: #374151;
+        }
+
+
+        .medical-note {
+
+            background: #fff7ed;
+
+            border-color: #fed7aa;
+
+            color: #92400e;
+        }
+
+
+        /* ==========================================
+           Actions
+        ========================================== */
+
+        .action-buttons {
+
+            display: flex;
+
+            justify-content: center;
+
+            flex-wrap: wrap;
+
+            gap: 10px;
+
+            margin-top: 28px;
+        }
+
+
+        .action-button {
+
+            display: inline-block;
+
+            padding: 11px 18px;
+
+            border-radius: 8px;
+
+            text-decoration: none;
+
+            border: 1px solid #dbe3ea;
+
+            background: white;
+
+            color: #374151;
+
+            font-size: 14px;
+
+            font-weight: 600;
+        }
+
+
+        .action-button:hover {
+
+            border-color: #2563eb;
+
+            color: #2563eb;
+        }
+
+
+        .primary-action {
+
+            background: #2563eb;
+
+            color: white;
+
+            border-color: #2563eb;
+        }
+
+
+        .primary-action:hover {
+
+            background: #1d4ed8;
+
+            color: white;
+        }
+
+
+        /* ==========================================
+           Back
+        ========================================== */
+
+        .back-link {
+
+            display: block;
+
+            text-align: center;
+
+            margin-top: 25px;
+
+            color: #2563eb;
+
+            text-decoration: none;
+
+            font-size: 14px;
+
+            font-weight: 600;
+        }
+
+
+        .back-link:hover {
+
+            text-decoration: underline;
+        }
+
+
+        /* ==========================================
+           Footer
+        ========================================== */
+
+        footer {
+
+            text-align: center;
+
+            padding: 20px;
+
+            color: #6b7280;
+
+            font-size: 13px;
+        }
+
+
+        /* ==========================================
+           Responsive
+        ========================================== */
+
+        @media (max-width: 850px) {
+
+            .summary-grid {
+
+                grid-template-columns:
+                    repeat(2, 1fr);
+            }
+
+        }
+
+
+        @media (max-width: 700px) {
+
+            .navbar {
+
+                padding: 0 4%;
+            }
+
+
+            .brand {
+
+                font-size: 16px;
+            }
+
+
+            .main {
+
+                width: 94%;
+
+                padding-top: 25px;
+            }
+
+
+            .planner-header h1 {
+
+                font-size: 28px;
+            }
+
+
+            .planner-card {
+
+                padding: 20px;
+            }
+
+
+            .planner-form {
+
+                grid-template-columns: 1fr;
+            }
+
+
+            .full-width,
+            .calculate-area {
+
+                grid-column: auto;
+            }
+
+
+            .goal-options {
+
+                grid-template-columns: 1fr;
+            }
+
+
+            .result-cards {
+
+                grid-template-columns: 1fr;
+            }
+
+
+            .summary-grid {
+
+                grid-template-columns: 1fr;
+            }
+
+
+            .meal {
+
+                grid-template-columns: 1fr;
+
+                gap: 5px;
+            }
+
+
+            .action-buttons {
+
+                flex-direction: column;
+            }
+
+
+            .action-button {
+
+                width: 100%;
+
+                text-align: center;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<!-- ==========================================
+     Navbar
+========================================== -->
+
+<nav class="navbar">
+
+
+    <div class="brand">
+
+        <span class="brand-icon">
+            🏥
+        </span>
+
+        AI Healthcare Assistant
+
+    </div>
+
+
+    <a
+        href="{{ url_for('dashboard') }}"
+        class="dashboard-link"
+    >
+
+        ← Dashboard
+
+    </a>
+
+
+</nav>
+
+
+<!-- ==========================================
+     Main
+========================================== -->
+
+<main class="main">
+
+
+    <!-- ==========================================
+         Header
+    ========================================== -->
+
+    <div class="planner-header">
+
+
+        <div class="planner-icon">
+
+            🥗
+
+        </div>
+
+
+        <h1>
+
+            Diet & Fitness Planner
+
+        </h1>
+
+
+        <p>
+
+            Welcome,
+
+            <span class="user-name">
+                {{ name }}
+            </span>
+
+            👋
+
+        </p>
+
+
+        <p>
+
+            Get a personalized calorie,
+            protein, diet and exercise estimate.
+
+        </p>
+
+
+    </div>
+
+
+    <!-- ==========================================
+         Planner Card
+    ========================================== -->
+
+    <div class="planner-card">
+
+
+        <!-- ==========================================
+             Error
+        ========================================== -->
+
+        {% if error %}
+
+        <div class="error-box">
+
+            ⚠️ {{ error }}
+
+        </div>
+
+        {% endif %}
+
+
+        <!-- ==========================================
+             Form
+        ========================================== -->
+
+        <form
+            action="{{ url_for('diet_planner') }}"
+            method="POST"
+            class="planner-form"
+            onsubmit="showPlannerLoading()"
+        >
+
+
+            <!-- ==========================================
+                 Personal Information
+            ========================================== -->
+
+            <div class="form-section full-width">
+
+
+                <div class="section-heading">
+
+                    <span class="section-heading-icon">
+                        👤
+                    </span>
+
+                    <div>
+
+                        <h2>
+                            Personal Information
+                        </h2>
+
+                        <p>
+                            Enter your basic body information.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+            </div>
+
+
+            <!-- Age -->
+
+            <div class="form-group">
+
+                <label for="age">
+                    Age
+                </label>
+
+                <input
+                    type="number"
+                    id="age"
+                    name="age"
+                    min="1"
+                    max="120"
+                    placeholder="Enter your age"
+                    required
+                >
+
+                <span class="input-help">
+                    Age in years
+                </span>
+
+            </div>
+
+
+            <!-- Gender -->
+
+            <div class="form-group">
+
+                <label for="gender">
+                    Gender
+                </label>
+
+                <select
+                    id="gender"
+                    name="gender"
+                    required
+                >
+
+                    <option value="">
+                        Select Gender
+                    </option>
+
+                    <option value="male">
+                        Male
+                    </option>
+
+                    <option value="female">
+                        Female
+                    </option>
+
+                </select>
+
+            </div>
+
+
+            <!-- Height -->
+
+            <div class="form-group">
+
+                <label for="height">
+                    Height
+                </label>
+
+                <input
+                    type="number"
+                    id="height"
+                    name="height"
+                    min="50"
+                    max="250"
+                    step="0.1"
+                    placeholder="Example: 170"
+                    required
+                >
+
+                <span class="input-help">
+                    Enter height in centimetres (cm)
+                </span>
+
+            </div>
+
+
+            <!-- Weight -->
+
+            <div class="form-group">
+
+                <label for="weight">
+                    Weight
+                </label>
+
+                <input
+                    type="number"
+                    id="weight"
+                    name="weight"
+                    min="20"
+                    max="300"
+                    step="0.1"
+                    placeholder="Example: 60"
+                    required
+                >
+
+                <span class="input-help">
+                    Enter weight in kilograms (kg)
+                </span>
+
+            </div>
+
+
+            <!-- ==========================================
+                 Goal
+            ========================================== -->
+
+            <div class="form-section full-width">
+
+
+                <div class="section-heading">
+
+                    <span class="section-heading-icon">
+                        🎯
+                    </span>
+
+                    <div>
+
+                        <h2>
+                            Your Fitness Goal
+                        </h2>
+
+                        <p>
+                            Choose what you want to achieve.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+            </div>
+
+
+            <div class="goal-options">
+
+
+                <!-- Weight Loss -->
+
+                <div class="goal-option">
+
+                    <input
+                        type="radio"
+                        id="weight_loss"
+                        name="goal"
+                        value="weight_loss"
+                        required
+                    >
+
+                    <label
+                        for="weight_loss"
+                        class="goal-label"
+                    >
+
+                        <span class="goal-icon">
+                            📉
+                        </span>
+
+                        Weight Loss
+
+                    </label>
+
+                </div>
+
+
+                <!-- Weight Gain -->
+
+                <div class="goal-option">
+
+                    <input
+                        type="radio"
+                        id="weight_gain"
+                        name="goal"
+                        value="weight_gain"
+                    >
+
+                    <label
+                        for="weight_gain"
+                        class="goal-label"
+                    >
+
+                        <span class="goal-icon">
+                            📈
+                        </span>
+
+                        Weight Gain
+
+                    </label>
+
+                </div>
+
+
+                <!-- Maintenance -->
+
+                <div class="goal-option">
+
+                    <input
+                        type="radio"
+                        id="maintenance"
+                        name="goal"
+                        value="maintenance"
+                    >
+
+                    <label
+                        for="maintenance"
+                        class="goal-label"
+                    >
+
+                        <span class="goal-icon">
+                            ⚖️
+                        </span>
+
+                        Maintain Weight
+
+                    </label>
+
+                </div>
+
+
+            </div>
+
+
+            <!-- ==========================================
+                 Lifestyle
+            ========================================== -->
+
+            <div class="form-section full-width">
+
+
+                <div class="section-heading">
+
+                    <span class="section-heading-icon">
+                        🏃
+                    </span>
+
+                    <div>
+
+                        <h2>
+                            Lifestyle & Preferences
+                        </h2>
+
+                        <p>
+                            Tell us about your activity,
+                            diet and available equipment.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+            </div>
+
+
+            <!-- Activity -->
+
+            <div class="form-group">
+
+                <label for="activity">
+                    Activity Level
+                </label>
+
+                <select
+                    id="activity"
+                    name="activity"
+                    required
+                >
+
+                    <option value="">
+                        Select Activity Level
+                    </option>
+
+                    <option value="sedentary">
+                        🪑 Work From Home / Sedentary
+                    </option>
+
+                    <option value="light">
+                        🚶 Light Activity
+                    </option>
+
+                    <option value="moderate">
+                        🏃 Moderate Activity
+                    </option>
+
+                    <option value="active">
+                        🏋️ Very Active
+                    </option>
+
+                </select>
+
+            </div>
+
+
+            <!-- Diet -->
+
+            <div class="form-group">
+
+                <label for="diet_type">
+                    Diet Preference
+                </label>
+
+                <select
+                    id="diet_type"
+                    name="diet_type"
+                    required
+                >
+
+                    <option value="">
+                        Select Diet Preference
+                    </option>
+
+                    <option value="vegetarian">
+                        🥗 Vegetarian
+                    </option>
+
+                    <option value="eggetarian">
+                        🥚 Eggetarian
+                    </option>
+
+                    <option value="non_vegetarian">
+                        🍗 Non-Vegetarian
+                    </option>
+
+                </select>
+
+            </div>
+
+
+            <!-- Equipment -->
+
+            <div class="form-group">
+
+                <label for="equipment">
+                    Available Equipment
+                </label>
+
+                <select
+                    id="equipment"
+                    name="equipment"
+                    required
+                >
+
+                    <option value="">
+                        Select Equipment
+                    </option>
+
+                    <option value="none">
+                        🏠 No Equipment
+                    </option>
+
+                    <option value="dumbbells">
+                        🏋️ Dumbbells
+                    </option>
+
+                    <option value="gym">
+                        🏢 Full Gym
+                    </option>
+
+                </select>
+
+            </div>
+
+
+            <!-- ==========================================
+                 Calculate
+            ========================================== -->
+
+            <div class="calculate-area">
+
+
+                <button
+                    type="submit"
+                    id="calculateButton"
+                    class="calculate-button"
+                >
+
+                    🧮 Calculate My Personalized Plan
+
+                </button>
+
+
+                <div
+                    id="loadingMessage"
+                    class="loading"
+                >
+
+                    <span class="spinner"></span>
+
+                    Preparing your personalized plan...
+
+                </div>
+
+
+            </div>
+
+
+        </form>
+
+
+        <!-- ==========================================
+             Results
+        ========================================== -->
+
+        {% if result %}
+
+
+        <div class="result-section">
+
+
+            <div class="result-title">
+
+                <h2>
+
+                    🎯 Your Personalized Plan
+
+                </h2>
+
+                <p>
+
+                    Based on the information you provided
+
+                </p>
+
+            </div>
+
+
+            <!-- ==========================================
+                 Calories + Protein
+            ========================================== -->
+
+            <div class="result-cards">
+
+
+                <!-- Calories -->
+
+                <div class="result-card calories">
+
+                    <div class="icon">
+                        🔥
+                    </div>
+
+                    <h3>
+                        Daily Calories
+                    </h3>
+
+                    <div class="result-number">
+
+                        {{ calories }}
+
+                        <span class="result-unit">
+                            kcal/day
+                        </span>
+
+                    </div>
+
+                </div>
+
+
+                <!-- Protein -->
+
+                <div class="result-card protein">
+
+                    <div class="icon">
+                        💪
+                    </div>
+
+                    <h3>
+                        Daily Protein
+                    </h3>
+
+                    <div class="result-number">
+
+                        {{ protein_min }}-{{ protein_max }}
+
+                        <span class="result-unit">
+                            g/day
+                        </span>
+
+                    </div>
+
+                </div>
+
+
+            </div>
+
+
+            <!-- ==========================================
+                 Summary
+            ========================================== -->
+
+            <div class="summary-grid">
+
+
+                <div class="summary-item">
+
+                    <div class="summary-label">
+                        Goal
+                    </div>
+
+                    <div class="summary-value">
+                        🎯 {{ goal }}
+                    </div>
+
+                </div>
+
+
+                <div class="summary-item">
+
+                    <div class="summary-label">
+                        Activity
+                    </div>
+
+                    <div class="summary-value">
+                        🏃 {{ activity }}
+                    </div>
+
+                </div>
+
+
+                <div class="summary-item">
+
+                    <div class="summary-label">
+                        Weight
+                    </div>
+
+                    <div class="summary-value">
+                        ⚖️ {{ weight }} kg
+                    </div>
+
+                </div>
+
+
+                <div class="summary-item">
+
+                    <div class="summary-label">
+                        Height
+                    </div>
+
+                    <div class="summary-value">
+                        📏 {{ height }} cm
+                    </div>
+
+                </div>
+
+
+            </div>
+
+
+            <!-- ==========================================
+                 Diet Plan
+            ========================================== -->
+
+            <div class="plan-section">
+
+
+                <div class="plan-heading">
+
+                    <span>
+                        🥗
+                    </span>
+
+                    <h2>
+                        Suggested Daily Diet
+                    </h2>
+
+                </div>
+
+
+                <div class="meal">
+
+                    <div class="meal-name">
+                        🌅 Breakfast
+                    </div>
+
+                    <div class="meal-content">
+
+                        {{ diet_plan["breakfast"] }}
+
+                    </div>
+
+                </div>
+
+
+                <div class="meal">
+
+                    <div class="meal-name">
+                        🍱 Lunch
+                    </div>
+
+                    <div class="meal-content">
+
+                        {{ diet_plan["lunch"] }}
+
+                    </div>
+
+                </div>
+
+
+                <div class="meal">
+
+                    <div class="meal-name">
+                        ☕ Snack
+                    </div>
+
+                    <div class="meal-content">
+
+                        {{ diet_plan["snack"] }}
+
+                    </div>
+
+                </div>
+
+
+                <div class="meal">
+
+                    <div class="meal-name">
+                        🌙 Dinner
+                    </div>
+
+                    <div class="meal-content">
+
+                        {{ diet_plan["dinner"] }}
+
+                    </div>
+
+                </div>
+
+
+                <div class="meal">
+
+                    <div class="meal-name">
+                        🥛 Bedtime
+                    </div>
+
+                    <div class="meal-content">
+
+                        {{ diet_plan["bedtime"] }}
+
+                    </div>
+
+                </div>
+
+
+            </div>
+
+
+            <!-- ==========================================
+                 Exercise Plan
+            ========================================== -->
+
+            <div class="plan-section">
+
+
+                <div class="plan-heading">
+
+                    <span>
+                        🏋️
+                    </span>
+
+                    <h2>
+                        Suggested Exercises
+                    </h2>
+
+                </div>
+
+
+                <ul class="exercise-list">
+
+
+                    {% for exercise in exercise_plan %}
+
+
+                    <li>
+
+                        {{ exercise }}
+
+                    </li>
+
+
+                    {% endfor %}
+
+
+                </ul>
+
+
+            </div>
+
+
+            <!-- ==========================================
+                 Important Information
+            ========================================== -->
+
+            <div class="info-box medical-note">
+
+
+                <strong>
+                    ⚠️ Important
+                </strong>
+
+
+                <p>
+
+                    These calorie, protein, diet and
+                    exercise suggestions are general
+                    estimates for educational purposes.
+
+                </p>
+
+
+                <p>
+
+                    Individual nutritional needs can vary.
+                    If you have a medical condition, take
+                    medication, or have specific dietary
+                    requirements, consult a qualified
+                    healthcare professional or registered
+                    dietitian.
+
+                </p>
+
+
+            </div>
+
+
+            <!-- ==========================================
+                 Actions
+            ========================================== -->
+
+            <div class="action-buttons">
+
+
+                <a
+                    href="{{ url_for('diet_planner') }}"
+                    class="action-button primary-action"
+                >
+
+                    🔄 Create New Plan
+
+                </a>
+
+
+                <a
+                    href="{{ url_for('diet_history') }}"
+                    class="action-button"
+                >
+
+                    📊 View Diet History
+
+                </a>
+
+
+                <a
+                    href="{{ url_for('dashboard') }}"
+                    class="action-button"
+                >
+
+                    🏠 Dashboard
+
+                </a>
+
+
+            </div>
+
+
+        </div>
+
+
+        {% endif %}
+
+
+        <!-- ==========================================
+             Back
+        ========================================== -->
+
+        <a
+            href="{{ url_for('dashboard') }}"
+            class="back-link"
+        >
+
+            ← Back to Dashboard
+
+        </a>
+
+
+    </div>
+
+
+</main>
+
+
+<footer>
+
+    © 2026 AI Healthcare Assistant ·
+    Educational Project
+
+</footer>
+
+
+<!-- ==========================================
+     JavaScript
+========================================== -->
+
+<script>
+
+    function showPlannerLoading() {
+
+        const button =
+            document.getElementById(
+                "calculateButton"
+            );
+
+        const loading =
+            document.getElementById(
+                "loadingMessage"
+            );
+
+
+        if (button) {
+
+            button.disabled = true;
+
+            button.textContent =
+                "Calculating...";
+
+        }
+
+
+        if (loading) {
+
+            loading.style.display =
+                "block";
+
+        }
+
+    }
+
+</script>
+
+
+</body>
+
+</html>

@@ -1,0 +1,1642 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>
+        Dashboard | AI Healthcare Assistant
+    </title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+        }
+
+
+        body {
+
+            margin: 0;
+
+            font-family:
+                Arial,
+                sans-serif;
+
+            background: #f5f9fc;
+
+            color: #1f2937;
+        }
+
+
+        /* ==========================================
+           Navbar
+        ========================================== */
+
+        .navbar {
+
+            height: 70px;
+
+            background: white;
+
+            border-bottom:
+                1px solid #e5e7eb;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: space-between;
+
+            padding: 0 6%;
+
+            position: sticky;
+
+            top: 0;
+
+            z-index: 100;
+        }
+
+
+        .brand {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 10px;
+
+            font-size: 20px;
+
+            font-weight: 700;
+
+            color: #2563eb;
+        }
+
+
+        .brand-icon {
+
+            font-size: 30px;
+        }
+
+
+        .nav-right {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 15px;
+        }
+
+
+        .welcome-user {
+
+            color: #6b7280;
+
+            font-size: 14px;
+        }
+
+
+        .logout-btn {
+
+            text-decoration: none;
+
+            padding: 9px 15px;
+
+            border-radius: 8px;
+
+            background: #fee2e2;
+
+            color: #b91c1c;
+
+            font-size: 14px;
+
+            font-weight: 600;
+
+            transition: 0.2s;
+        }
+
+
+        .logout-btn:hover {
+
+            background: #fecaca;
+        }
+
+
+        /* ==========================================
+           Main
+        ========================================== */
+
+        .main {
+
+            width: 92%;
+
+            max-width: 1250px;
+
+            margin: auto;
+
+            padding: 35px 0 60px;
+        }
+
+
+        /* ==========================================
+           Welcome Card
+        ========================================== */
+
+        .welcome-card {
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #2563eb,
+                    #1d4ed8
+                );
+
+            color: white;
+
+            border-radius: 20px;
+
+            padding: 35px;
+
+            margin-bottom: 30px;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: space-between;
+
+            gap: 25px;
+
+            box-shadow:
+                0 12px 30px
+                rgba(37, 99, 235, 0.15);
+        }
+
+
+        .welcome-card h1 {
+
+            margin: 0 0 10px;
+
+            font-size: 32px;
+        }
+
+
+        .welcome-card p {
+
+            margin: 0;
+
+            opacity: 0.92;
+
+            line-height: 1.6;
+
+            max-width: 650px;
+        }
+
+
+        .welcome-icon {
+
+            font-size: 75px;
+
+            flex-shrink: 0;
+        }
+
+
+        /* ==========================================
+           Section Title
+        ========================================== */
+
+        .section-title {
+
+            margin: 0 0 18px;
+
+            font-size: 22px;
+        }
+
+
+        /* ==========================================
+           Feature Grid
+        ========================================== */
+
+        .feature-grid {
+
+            display: grid;
+
+            grid-template-columns:
+                repeat(4, 1fr);
+
+            gap: 18px;
+
+            margin-bottom: 32px;
+        }
+
+
+        .feature-card {
+
+            background: white;
+
+            border: 1px solid #e5e7eb;
+
+            border-radius: 16px;
+
+            padding: 24px 20px;
+
+            text-decoration: none;
+
+            color: inherit;
+
+            min-height: 200px;
+
+            display: flex;
+
+            flex-direction: column;
+
+            transition: 0.25s;
+
+            box-shadow:
+                0 4px 15px
+                rgba(0, 0, 0, 0.02);
+        }
+
+
+        .feature-card:hover {
+
+            transform:
+                translateY(-5px);
+
+            border-color:
+                #bfdbfe;
+
+            box-shadow:
+                0 14px 30px
+                rgba(0, 0, 0, 0.08);
+        }
+
+
+        .feature-icon {
+
+            width: 58px;
+
+            height: 58px;
+
+            border-radius: 15px;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            background: #eff6ff;
+
+            font-size: 32px;
+
+            margin-bottom: 16px;
+        }
+
+
+        .feature-card h3 {
+
+            margin: 0 0 9px;
+
+            font-size: 19px;
+        }
+
+
+        .feature-card p {
+
+            margin: 0;
+
+            color: #6b7280;
+
+            font-size: 14px;
+
+            line-height: 1.6;
+        }
+
+
+        /* ==========================================
+           Statistics
+        ========================================== */
+
+        .stats-grid {
+
+            display: grid;
+
+            grid-template-columns:
+                repeat(3, 1fr);
+
+            gap: 18px;
+
+            margin-bottom: 30px;
+        }
+
+
+        .stat-card {
+
+            background: white;
+
+            border: 1px solid #e5e7eb;
+
+            border-radius: 16px;
+
+            padding: 25px;
+
+            box-shadow:
+                0 4px 15px
+                rgba(0, 0, 0, 0.02);
+        }
+
+
+        .stat-label {
+
+            color: #6b7280;
+
+            font-size: 14px;
+
+            margin-bottom: 9px;
+        }
+
+
+        .stat-number {
+
+            font-size: 34px;
+
+            font-weight: 700;
+
+            color: #2563eb;
+        }
+
+
+        .stat-description {
+
+            margin-top: 8px;
+
+            color: #6b7280;
+
+            font-size: 13px;
+        }
+
+
+        /* ==========================================
+           Content Grid
+        ========================================== */
+
+        .content-grid {
+
+            display: grid;
+
+            grid-template-columns:
+                1.25fr 0.75fr;
+
+            gap: 20px;
+
+            margin-bottom: 30px;
+        }
+
+
+        .panel {
+
+            background: white;
+
+            border: 1px solid #e5e7eb;
+
+            border-radius: 16px;
+
+            padding: 25px;
+
+            box-shadow:
+                0 4px 15px
+                rgba(0, 0, 0, 0.02);
+        }
+
+
+        .panel h2 {
+
+            margin: 0 0 20px;
+
+            font-size: 20px;
+        }
+
+
+        /* ==========================================
+           Chart
+        ========================================== */
+
+        .chart-wrapper {
+
+            position: relative;
+
+            width: 100%;
+
+            height: 350px;
+        }
+
+
+        /* ==========================================
+           Prediction
+        ========================================== */
+
+        .prediction-box {
+
+            text-align: center;
+
+            padding: 35px 10px;
+        }
+
+
+        .prediction-icon {
+
+            font-size: 55px;
+
+            margin-bottom: 15px;
+        }
+
+
+        .prediction-disease {
+
+            font-size: 24px;
+
+            font-weight: 700;
+
+            margin-bottom: 8px;
+        }
+
+
+        .prediction-count {
+
+            color: #6b7280;
+
+            font-size: 14px;
+        }
+
+
+        /* ==========================================
+           Latest Diagnosis
+        ========================================== */
+
+        .latest-panel {
+
+            background: white;
+
+            border: 1px solid #e5e7eb;
+
+            border-radius: 16px;
+
+            padding: 25px;
+
+            margin-bottom: 30px;
+
+            box-shadow:
+                0 4px 15px
+                rgba(0, 0, 0, 0.02);
+        }
+
+
+        .latest-panel h2 {
+
+            margin: 0 0 20px;
+
+            font-size: 20px;
+        }
+
+
+        .latest-grid {
+
+            display: grid;
+
+            grid-template-columns:
+                repeat(3, 1fr);
+
+            gap: 18px;
+        }
+
+
+        .latest-item {
+
+            background: #f8fafc;
+
+            padding: 18px;
+
+            border-radius: 10px;
+
+            border: 1px solid #e5e7eb;
+        }
+
+
+        .latest-label {
+
+            color: #6b7280;
+
+            font-size: 13px;
+
+            margin-bottom: 7px;
+        }
+
+
+        .latest-value {
+
+            font-size: 17px;
+
+            font-weight: 600;
+        }
+
+
+        /* ==========================================
+           Quick Actions
+        ========================================== */
+
+        .quick-actions {
+
+            display: flex;
+
+            gap: 12px;
+
+            flex-wrap: wrap;
+
+            margin-bottom: 30px;
+        }
+
+
+        .quick-action {
+
+            text-decoration: none;
+
+            padding: 11px 16px;
+
+            border-radius: 8px;
+
+            border:
+                1px solid #dbe3ea;
+
+            background: white;
+
+            color: #374151;
+
+            font-size: 14px;
+
+            font-weight: 600;
+
+            transition: 0.2s;
+        }
+
+
+        .quick-action:hover {
+
+            border-color: #2563eb;
+
+            color: #2563eb;
+
+            transform:
+                translateY(-1px);
+        }
+
+
+        /* ==========================================
+           Empty State
+        ========================================== */
+
+        .empty-state {
+
+            text-align: center;
+
+            padding: 35px 15px;
+
+            color: #6b7280;
+        }
+
+
+        .empty-icon {
+
+            font-size: 50px;
+
+            margin-bottom: 10px;
+        }
+
+
+        .empty-state h3 {
+
+            color: #374151;
+
+            margin: 8px 0;
+        }
+
+
+        .empty-state a {
+
+            display: inline-block;
+
+            margin-top: 15px;
+
+            padding: 10px 16px;
+
+            background: #2563eb;
+
+            color: white;
+
+            border-radius: 8px;
+
+            text-decoration: none;
+
+            font-weight: 600;
+        }
+
+
+        /* ==========================================
+           Disclaimer
+        ========================================== */
+
+        .disclaimer {
+
+            background: #fff7ed;
+
+            border:
+                1px solid #fed7aa;
+
+            color: #92400e;
+
+            padding: 16px;
+
+            border-radius: 10px;
+
+            font-size: 13px;
+
+            line-height: 1.6;
+
+            margin-top: 25px;
+        }
+
+
+        /* ==========================================
+           Responsive
+        ========================================== */
+
+        @media (max-width: 1050px) {
+
+            .feature-grid {
+
+                grid-template-columns:
+                    repeat(2, 1fr);
+            }
+
+
+            .content-grid {
+
+                grid-template-columns: 1fr;
+            }
+
+        }
+
+
+        @media (max-width: 700px) {
+
+            .navbar {
+
+                padding: 0 4%;
+            }
+
+
+            .welcome-user {
+
+                display: none;
+            }
+
+
+            .main {
+
+                width: 94%;
+
+                padding-top: 25px;
+            }
+
+
+            .welcome-card {
+
+                padding: 25px;
+
+                flex-direction: column;
+
+                align-items: flex-start;
+            }
+
+
+            .welcome-card h1 {
+
+                font-size: 26px;
+            }
+
+
+            .welcome-icon {
+
+                font-size: 50px;
+
+                align-self: center;
+            }
+
+
+            .feature-grid,
+            .stats-grid,
+            .latest-grid {
+
+                grid-template-columns: 1fr;
+            }
+
+
+            .chart-wrapper {
+
+                height: 280px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<!-- ==========================================
+     NAVBAR
+========================================== -->
+
+<nav class="navbar">
+
+
+    <div class="brand">
+
+        <span class="brand-icon">
+            🏥
+        </span>
+
+        AI Healthcare Assistant
+
+    </div>
+
+
+    <div class="nav-right">
+
+
+        <span class="welcome-user">
+
+            Welcome, {{ name }}
+
+        </span>
+
+
+        <a
+            href="{{ url_for('logout') }}"
+            class="logout-btn"
+        >
+
+            🚪 Logout
+
+        </a>
+
+
+    </div>
+
+
+</nav>
+
+
+<!-- ==========================================
+     MAIN
+========================================== -->
+
+<main class="main">
+
+
+    <!-- ==========================================
+         WELCOME
+    ========================================== -->
+
+    <section class="welcome-card">
+
+
+        <div>
+
+            <h1>
+
+                Welcome back,
+                {{ name }} 👋
+
+            </h1>
+
+
+            <p>
+
+                Manage your diagnosis history,
+                personalized diet plans and fitness
+                recommendations from one dashboard.
+
+            </p>
+
+        </div>
+
+
+        <div class="welcome-icon">
+
+            🩺
+
+        </div>
+
+
+    </section>
+
+
+    <!-- ==========================================
+         HEALTHCARE TOOLS
+    ========================================== -->
+
+    <h2 class="section-title">
+
+        Healthcare Tools
+
+    </h2>
+
+
+    <div class="feature-grid">
+
+
+        <!-- Diagnosis -->
+
+        <a
+            href="{{ url_for('diagnosis') }}"
+            class="feature-card"
+        >
+
+            <div class="feature-icon">
+
+                🩺
+
+            </div>
+
+
+            <h3>
+
+                New Diagnosis
+
+            </h3>
+
+
+            <p>
+
+                Analyze your selected symptoms
+                using the AI prediction model.
+
+            </p>
+
+        </a>
+
+
+        <!-- Diagnosis History -->
+
+        <a
+            href="{{ url_for('history') }}"
+            class="feature-card"
+        >
+
+            <div class="feature-icon">
+
+                📋
+
+            </div>
+
+
+            <h3>
+
+                Diagnosis History
+
+            </h3>
+
+
+            <p>
+
+                View previous diagnoses,
+                details and downloadable reports.
+
+            </p>
+
+        </a>
+
+
+        <!-- Diet Planner -->
+
+        <a
+            href="{{ url_for('diet_planner') }}"
+            class="feature-card"
+        >
+
+            <div class="feature-icon">
+
+                🥗
+
+            </div>
+
+
+            <h3>
+
+                Diet & Fitness
+
+            </h3>
+
+
+            <p>
+
+                Calculate calories and protein
+                and generate a personalized plan.
+
+            </p>
+
+        </a>
+
+
+        <!-- Diet History -->
+
+        <a
+            href="{{ url_for('diet_history') }}"
+            class="feature-card"
+        >
+
+            <div class="feature-icon">
+
+                📊
+
+            </div>
+
+
+            <h3>
+
+                Diet History
+
+            </h3>
+
+
+            <p>
+
+                View your saved nutrition
+                and fitness plans.
+
+            </p>
+
+        </a>
+
+
+    </div>
+
+
+    <!-- ==========================================
+         STATISTICS
+    ========================================== -->
+
+    <h2 class="section-title">
+
+        Your Statistics
+
+    </h2>
+
+
+    <div class="stats-grid">
+
+
+        <!-- Total Diagnoses -->
+
+        <div class="stat-card">
+
+            <div class="stat-label">
+
+                Total Diagnoses
+
+            </div>
+
+
+            <div class="stat-number">
+
+                {{ total_diagnoses }}
+
+            </div>
+
+
+            <div class="stat-description">
+
+                Diagnosis records in your account
+
+            </div>
+
+        </div>
+
+
+        <!-- Most Predicted -->
+
+        <div class="stat-card">
+
+            <div class="stat-label">
+
+                Most Predicted Condition
+
+            </div>
+
+
+            {% if most_predicted %}
+
+
+                <div
+                    class="stat-number"
+                    style="font-size:22px;"
+                >
+
+                    🩺
+                    {{ most_predicted["disease"] }}
+
+                </div>
+
+
+                <div class="stat-description">
+
+                    {{ most_predicted["count"] }}
+                    prediction(s)
+
+                </div>
+
+
+            {% else %}
+
+
+                <div class="stat-number">
+
+                    -
+
+                </div>
+
+
+                <div class="stat-description">
+
+                    No diagnosis data yet
+
+                </div>
+
+
+            {% endif %}
+
+        </div>
+
+
+        <!-- Latest Activity -->
+
+        <div class="stat-card">
+
+            <div class="stat-label">
+
+                Latest Activity
+
+            </div>
+
+
+            {% if latest_diagnosis %}
+
+
+                <div
+                    class="stat-number"
+                    style="font-size:22px;"
+                >
+
+                    🩺 Active
+
+                </div>
+
+
+                <div class="stat-description">
+
+                    Last diagnosis:
+                    {{ latest_diagnosis["disease"] }}
+
+                </div>
+
+
+            {% else %}
+
+
+                <div class="stat-number">
+
+                    -
+
+                </div>
+
+
+                <div class="stat-description">
+
+                    Start your first diagnosis
+
+                </div>
+
+
+            {% endif %}
+
+        </div>
+
+
+    </div>
+        <!-- ==========================================
+         CHART + MOST PREDICTED
+    ========================================== -->
+
+    <div class="content-grid">
+
+
+        <!-- ==========================================
+             Diagnosis Statistics
+        ========================================== -->
+
+        <div class="panel">
+
+            <h2>
+
+                📊 Diagnosis Statistics
+
+            </h2>
+
+
+            {% if chart_labels %}
+
+                <div class="chart-wrapper">
+
+                    <canvas
+                        id="diseaseChart">
+                    </canvas>
+
+                </div>
+
+            {% else %}
+
+                <div class="empty-state">
+
+                    <div class="empty-icon">
+
+                        📊
+
+                    </div>
+
+
+                    <p>
+
+                        No diagnosis data available
+                        for the chart.
+
+                    </p>
+
+                </div>
+
+            {% endif %}
+
+        </div>
+
+
+        <!-- ==========================================
+             Most Predicted Condition
+        ========================================== -->
+
+        <div class="panel">
+
+            <h2>
+
+                🩺 Most Predicted Condition
+
+            </h2>
+
+
+            {% if most_predicted %}
+
+                <div class="prediction-box">
+
+
+                    <div class="prediction-icon">
+
+                        🩺
+
+                    </div>
+
+
+                    <div class="prediction-disease">
+
+                        {{ most_predicted["disease"] }}
+
+                    </div>
+
+
+                    <div class="prediction-count">
+
+                        Predicted
+
+                        {{ most_predicted["count"] }}
+
+                        time(s)
+
+                    </div>
+
+
+                </div>
+
+            {% else %}
+
+                <div class="empty-state">
+
+
+                    <div class="empty-icon">
+
+                        🩺
+
+                    </div>
+
+
+                    <p>
+
+                        No prediction data available.
+
+                    </p>
+
+
+                </div>
+
+            {% endif %}
+
+        </div>
+
+
+    </div>
+
+
+    <!-- ==========================================
+         LATEST DIAGNOSIS
+    ========================================== -->
+
+    <section class="latest-panel">
+
+
+        <h2>
+
+            🕒 Latest Diagnosis
+
+        </h2>
+
+
+        {% if latest_diagnosis %}
+
+
+            <div class="latest-grid">
+
+
+                <!-- Condition -->
+
+                <div class="latest-item">
+
+                    <div class="latest-label">
+
+                        Possible Condition
+
+                    </div>
+
+
+                    <div class="latest-value">
+
+                        🩺
+
+                        {{ latest_diagnosis["disease"] }}
+
+                    </div>
+
+                </div>
+
+
+                <!-- Confidence -->
+
+                <div class="latest-item">
+
+                    <div class="latest-label">
+
+                        Model Confidence
+
+                    </div>
+
+
+                    <div class="latest-value">
+
+                        {{ latest_diagnosis["confidence"] }}%
+
+                    </div>
+
+                </div>
+
+
+                <!-- Date -->
+
+                <div class="latest-item">
+
+                    <div class="latest-label">
+
+                        Date & Time
+
+                    </div>
+
+
+                    <div class="latest-value">
+
+                        {{ latest_diagnosis["date"] }}
+
+                    </div>
+
+                </div>
+
+
+            </div>
+
+
+        {% else %}
+
+
+            <div class="empty-state">
+
+
+                <div class="empty-icon">
+
+                    📋
+
+                </div>
+
+
+                <h3>
+
+                    No Diagnosis Available
+
+                </h3>
+
+
+                <p>
+
+                    Start your first diagnosis
+                    to see the result here.
+
+                </p>
+
+
+                <a
+                    href="{{ url_for('diagnosis') }}"
+                >
+
+                    🩺 Start New Diagnosis
+
+                </a>
+
+
+            </div>
+
+
+        {% endif %}
+
+
+    </section>
+
+
+    <!-- ==========================================
+         QUICK ACTIONS
+    ========================================== -->
+
+    <h2 class="section-title">
+
+        Quick Actions
+
+    </h2>
+
+
+    <div class="quick-actions">
+
+
+        <a
+            href="{{ url_for('diagnosis') }}"
+            class="quick-action"
+        >
+
+            🩺 New Diagnosis
+
+        </a>
+
+
+        <a
+            href="{{ url_for('history') }}"
+            class="quick-action"
+        >
+
+            📋 Diagnosis History
+
+        </a>
+
+
+        <a
+            href="{{ url_for('diet_planner') }}"
+            class="quick-action"
+        >
+
+            🥗 Diet Planner
+
+        </a>
+
+
+        <a
+            href="{{ url_for('diet_history') }}"
+            class="quick-action"
+        >
+
+            📊 Diet History
+
+        </a>
+
+
+    </div>
+
+
+    <!-- ==========================================
+         MEDICAL DISCLAIMER
+    ========================================== -->
+
+    <div class="disclaimer">
+
+
+        <strong>
+
+            ⚠️ Medical Disclaimer:
+
+        </strong>
+
+
+        This application is an educational AI
+        prototype. Its predictions are not a
+        confirmed medical diagnosis and should
+        not replace professional medical advice.
+
+
+    </div>
+
+
+</main>
+
+
+<!-- ==========================================
+     CHART DATA
+========================================== -->
+
+<script
+    type="application/json"
+    id="chart-data"
+>
+
+    {{ {
+        'labels': chart_labels,
+        'values': chart_values
+    } | tojson | safe }}
+
+</script>
+
+
+<!-- ==========================================
+     CHART.JS
+========================================== -->
+
+<script>
+
+    const chartElement =
+        document.getElementById(
+            "chart-data"
+        );
+
+
+    if (chartElement) {
+
+
+        const chartData =
+            JSON.parse(
+                chartElement.textContent
+            );
+
+
+        const labels =
+            Array.isArray(
+                chartData.labels
+            )
+                ? chartData.labels
+                : [];
+
+
+        const values =
+            Array.isArray(
+                chartData.values
+            )
+                ? chartData.values
+                : [];
+
+
+        const canvas =
+            document.getElementById(
+                "diseaseChart"
+            );
+
+
+        if (
+            canvas &&
+            labels.length > 0
+        ) {
+
+
+            const ctx =
+                canvas.getContext("2d");
+
+
+            new Chart(
+                ctx,
+                {
+
+                    type: "bar",
+
+
+                    data: {
+
+                        labels: labels,
+
+
+                        datasets: [
+
+                            {
+
+                                label:
+                                    "Number of Diagnoses",
+
+                                data: values
+
+                            }
+
+                        ]
+
+                    },
+
+
+                    options: {
+
+                        responsive: true,
+
+                        maintainAspectRatio: false,
+
+
+                        plugins: {
+
+                            legend: {
+
+                                display: true
+
+                            }
+
+                        },
+
+
+                        scales: {
+
+                            y: {
+
+                                beginAtZero: true,
+
+                                ticks: {
+
+                                    stepSize: 1
+
+                                }
+
+                            }
+
+                        }
+
+                    }
+
+                }
+
+            );
+
+        }
+
+    }
+
+</script>
+
+
+</body>
+
+</html>

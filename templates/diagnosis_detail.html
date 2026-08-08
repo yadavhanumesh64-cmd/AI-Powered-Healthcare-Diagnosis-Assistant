@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Diagnosis Details</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+    <style>
+
+        .detail-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .detail-header h1 {
+            margin-bottom: 8px;
+        }
+
+        .detail-card {
+            border: 1px solid #e5e7eb;
+            border-radius: 14px;
+            padding: 25px;
+            margin-bottom: 22px;
+            background: white;
+        }
+
+        .detail-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 18px;
+        }
+
+        .detail-item {
+            background: #f8fafc;
+            border-radius: 10px;
+            padding: 18px;
+        }
+
+        .detail-label {
+            color: #6b7280;
+            font-size: 14px;
+            margin-bottom: 8px;
+        }
+
+        .detail-value {
+            font-size: 18px;
+            font-weight: 600;
+        }
+
+        .confidence {
+            font-size: 27px;
+            font-weight: bold;
+        }
+
+        .symptom-list,
+        .precaution-list {
+            padding-left: 22px;
+        }
+
+        .symptom-list li,
+        .precaution-list li {
+            margin-bottom: 10px;
+        }
+
+        .description {
+            line-height: 1.7;
+            color: #374151;
+        }
+
+        .warning-box {
+            background: #fff7ed;
+            border: 1px solid #fed7aa;
+            color: #92400e;
+            padding: 18px;
+            border-radius: 10px;
+            line-height: 1.6;
+        }
+
+        .navigation {
+            text-align: center;
+            margin-top: 30px;
+        }
+
+        .navigation a {
+            display: inline-block;
+            padding: 10px 16px;
+            margin: 5px;
+            border: 1px solid #e5e7eb;
+            border-radius: 8px;
+            text-decoration: none;
+        }
+
+        .pdf-button {
+            display: inline-block;
+            padding: 11px 18px;
+            margin-top: 15px;
+            border-radius: 8px;
+            text-decoration: none;
+            background: #e0f2fe;
+            color: #0369a1;
+        }
+
+        @media (max-width: 750px) {
+
+            .detail-grid {
+                grid-template-columns: 1fr;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+<div class="container">
+
+    <div class="card">
+
+
+        <!-- ==========================================
+             Header
+        ========================================== -->
+
+        <div class="detail-header">
+
+            <h1 class="title">
+                🩺 Diagnosis Details
+            </h1>
+
+            <p class="subtitle">
+                {{ name }}
+            </p>
+
+            <p style="color:#6b7280;">
+                Complete information about this diagnosis record
+            </p>
+
+        </div>
+
+
+        <!-- ==========================================
+             Diagnosis Information
+        ========================================== -->
+
+        <div class="detail-card">
+
+            <h2>
+                📋 Diagnosis Information
+            </h2>
+
+            <br>
+
+            <div class="detail-grid">
+
+
+                <!-- Disease -->
+
+                <div class="detail-item">
+
+                    <div class="detail-label">
+                        Possible Condition
+                    </div>
+
+                    <div class="detail-value">
+
+                        🩺 {{ record["disease"] }}
+
+                    </div>
+
+                </div>
+
+
+                <!-- Confidence -->
+
+                <div class="detail-item">
+
+                    <div class="detail-label">
+                        Model Confidence
+                    </div>
+
+                    <div class="confidence">
+
+                        {{ record["confidence"] }}%
+
+                    </div>
+
+                </div>
+
+
+                <!-- Date -->
+
+                <div class="detail-item">
+
+                    <div class="detail-label">
+                        Date & Time
+                    </div>
+
+                    <div class="detail-value">
+
+                        {{ record["date"] }}
+
+                    </div>
+
+                </div>
+
+
+            </div>
+
+        </div>
+
+
+        <!-- ==========================================
+             Selected Symptoms
+        ========================================== -->
+
+        <div class="detail-card">
+
+            <h2>
+                🔍 Selected Symptoms
+            </h2>
+
+            <br>
+
+            {% if selected_symptoms %}
+
+                <ul class="symptom-list">
+
+                    {% for symptom in selected_symptoms %}
+
+                        <li>
+
+                            {{ symptom.replace(
+                                "_",
+                                " "
+                            ).title() }}
+
+                        </li>
+
+                    {% endfor %}
+
+                </ul>
+
+            {% else %}
+
+                <p style="color:#6b7280;">
+                    No symptom information available.
+                </p>
+
+            {% endif %}
+
+        </div>
+
+
+        <!-- ==========================================
+             Disease Description
+        ========================================== -->
+
+        <div class="detail-card">
+
+            <h2>
+                📖 About This Condition
+            </h2>
+
+            <br>
+
+            <p class="description">
+
+                {{ info["description"] }}
+
+            </p>
+
+        </div>
+
+
+        <!-- ==========================================
+             Precautions
+        ========================================== -->
+
+        <div class="detail-card">
+
+            <h2>
+                🛡️ Precautions
+            </h2>
+
+            <br>
+
+            {% if info["precautions"] %}
+
+                <ul class="precaution-list">
+
+                    {% for precaution in info["precautions"] %}
+
+                        <li>
+                            {{ precaution }}
+                        </li>
+
+                    {% endfor %}
+
+                </ul>
+
+            {% else %}
+
+                <p style="color:#6b7280;">
+                    No precaution information available.
+                </p>
+
+            {% endif %}
+
+        </div>
+
+
+        <!-- ==========================================
+             Medical Disclaimer
+        ========================================== -->
+
+        <div class="detail-card">
+
+            <div class="warning-box">
+
+                <strong>
+                    ⚠️ Medical Disclaimer
+                </strong>
+
+                <p>
+
+                    {{ info["warning"] }}
+
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <!-- ==========================================
+             PDF Download
+        ========================================== -->
+
+        <div style="text-align:center;">
+
+            <a
+                href="{{ url_for(
+                    'download_history_report',
+                    history_id=record['id']
+                ) }}"
+                class="pdf-button"
+            >
+
+                📄 Download Diagnosis PDF
+
+            </a>
+
+        </div>
+
+
+        <!-- ==========================================
+             Navigation
+        ========================================== -->
+
+        <div class="navigation">
+
+            <a
+                href="{{ url_for('history') }}"
+            >
+
+                ← Back to Diagnosis History
+
+            </a>
+
+
+            <a
+                href="{{ url_for('dashboard') }}"
+            >
+
+                🏠 Dashboard
+
+            </a>
+
+        </div>
+
+
+    </div>
+
+</div>
+
+</body>
+
+</html>

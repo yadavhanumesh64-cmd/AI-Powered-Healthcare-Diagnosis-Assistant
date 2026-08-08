@@ -1,0 +1,992 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>AI Diagnosis | AI Healthcare Assistant</title>
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f5f9fc;
+            color: #1f2937;
+        }
+
+
+        /* ==========================================
+           Navbar
+        ========================================== */
+
+        .navbar {
+            height: 70px;
+            background: white;
+            border-bottom: 1px solid #e5e7eb;
+
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+
+            padding: 0 6%;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+
+            font-size: 20px;
+            font-weight: 700;
+            color: #2563eb;
+        }
+
+        .brand-icon {
+            font-size: 30px;
+        }
+
+        .dashboard-link {
+            text-decoration: none;
+            color: #374151;
+
+            padding: 9px 15px;
+
+            border: 1px solid #dbe3ea;
+            border-radius: 8px;
+
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .dashboard-link:hover {
+            color: #2563eb;
+            border-color: #2563eb;
+        }
+
+
+        /* ==========================================
+           Main
+        ========================================== */
+
+        .main {
+            width: 90%;
+            max-width: 1100px;
+
+            margin: auto;
+
+            padding: 40px 0 60px;
+        }
+
+
+        /* ==========================================
+           Header
+        ========================================== */
+
+        .diagnosis-header {
+            text-align: center;
+            margin-bottom: 35px;
+        }
+
+        .diagnosis-icon {
+            width: 85px;
+            height: 85px;
+
+            margin: 0 auto 18px;
+
+            border-radius: 22px;
+
+            background: #dbeafe;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            font-size: 48px;
+        }
+
+        .diagnosis-header h1 {
+            margin: 0 0 10px;
+
+            font-size: 34px;
+        }
+
+        .diagnosis-header p {
+            margin: 5px 0;
+
+            color: #6b7280;
+        }
+
+        .user-name {
+            color: #2563eb !important;
+            font-weight: 600;
+        }
+
+
+        /* ==========================================
+           Main Card
+        ========================================== */
+
+        .diagnosis-card {
+            background: white;
+
+            border: 1px solid #e5e7eb;
+
+            border-radius: 20px;
+
+            padding: 30px;
+
+            box-shadow:
+                0 8px 25px rgba(
+                    0,
+                    0,
+                    0,
+                    0.04
+                );
+        }
+
+
+        /* ==========================================
+           Instructions
+        ========================================== */
+
+        .instruction-box {
+            background: #eff6ff;
+
+            border: 1px solid #dbeafe;
+
+            border-radius: 12px;
+
+            padding: 17px 20px;
+
+            margin-bottom: 25px;
+
+            color: #1e40af;
+
+            line-height: 1.6;
+
+            font-size: 14px;
+        }
+
+
+        /* ==========================================
+           Counter
+        ========================================== */
+
+        .counter-wrapper {
+            display: flex;
+
+            align-items: center;
+
+            justify-content: space-between;
+
+            gap: 15px;
+
+            margin-bottom: 20px;
+        }
+
+        .counter-title {
+            font-size: 18px;
+
+            font-weight: 600;
+        }
+
+        .symptom-counter {
+            background: #eff6ff;
+
+            color: #2563eb;
+
+            padding: 8px 14px;
+
+            border-radius: 20px;
+
+            font-size: 14px;
+
+            font-weight: 600;
+        }
+
+
+        /* ==========================================
+           Search
+        ========================================== */
+
+        .search-box {
+            margin-bottom: 22px;
+        }
+
+        .search-box input {
+            width: 100%;
+
+            padding: 13px 15px;
+
+            border: 1px solid #d1d5db;
+
+            border-radius: 9px;
+
+            font-size: 15px;
+
+            outline: none;
+        }
+
+        .search-box input:focus {
+            border-color: #2563eb;
+
+            box-shadow:
+                0 0 0 3px rgba(
+                    37,
+                    99,
+                    235,
+                    0.10
+                );
+        }
+
+
+        /* ==========================================
+           Symptoms
+        ========================================== */
+
+        .symptom-grid {
+            display: grid;
+
+            grid-template-columns:
+                repeat(3, 1fr);
+
+            gap: 13px;
+
+            max-height: 500px;
+
+            overflow-y: auto;
+
+            padding: 5px;
+        }
+
+        .symptom-card {
+            display: flex;
+
+            align-items: center;
+
+            gap: 12px;
+
+            padding: 15px;
+
+            border: 1px solid #e5e7eb;
+
+            border-radius: 11px;
+
+            cursor: pointer;
+
+            background: white;
+
+            transition: 0.2s;
+        }
+
+        .symptom-card:hover {
+            background: #f8fafc;
+
+            border-color: #bfdbfe;
+        }
+
+        .symptom-card:has(input:checked) {
+            background: #eff6ff;
+
+            border-color: #2563eb;
+        }
+
+        .symptom-card input {
+            width: 19px;
+
+            height: 19px;
+
+            cursor: pointer;
+
+            accent-color: #2563eb;
+
+            flex-shrink: 0;
+        }
+
+        .symptom-name {
+            font-size: 14px;
+
+            color: #374151;
+
+            line-height: 1.4;
+        }
+
+
+        /* ==========================================
+           Button
+        ========================================== */
+
+        .button-area {
+            margin-top: 25px;
+        }
+
+        .analyze-button {
+            width: 100%;
+
+            padding: 15px;
+
+            border: none;
+
+            border-radius: 10px;
+
+            background: #2563eb;
+
+            color: white;
+
+            font-size: 17px;
+
+            font-weight: 600;
+
+            cursor: pointer;
+
+            transition: 0.2s;
+        }
+
+        .analyze-button:hover {
+            background: #1d4ed8;
+
+            transform: translateY(-1px);
+        }
+
+        .analyze-button:disabled {
+            opacity: 0.7;
+
+            cursor: not-allowed;
+
+            transform: none;
+        }
+
+
+        /* ==========================================
+           Loading
+        ========================================== */
+
+        .loading {
+            display: none;
+
+            text-align: center;
+
+            margin-top: 18px;
+
+            color: #2563eb;
+
+            font-size: 14px;
+
+            font-weight: 600;
+        }
+
+        .spinner {
+            display: inline-block;
+
+            width: 18px;
+            height: 18px;
+
+            border: 3px solid #dbeafe;
+
+            border-top-color: #2563eb;
+
+            border-radius: 50%;
+
+            animation: spin 0.8s linear infinite;
+
+            vertical-align: middle;
+
+            margin-right: 7px;
+        }
+
+        @keyframes spin {
+
+            to {
+                transform: rotate(360deg);
+            }
+
+        }
+
+
+        /* ==========================================
+           Medical Disclaimer
+        ========================================== */
+
+        .important-box {
+            margin-top: 25px;
+
+            padding: 20px;
+
+            border-radius: 12px;
+
+            background: #fff7ed;
+
+            border: 1px solid #fed7aa;
+
+            color: #92400e;
+
+            line-height: 1.6;
+
+            font-size: 14px;
+        }
+
+        .important-box h3 {
+            margin-top: 0;
+
+            margin-bottom: 8px;
+        }
+
+        .important-box p {
+            margin: 6px 0;
+        }
+
+
+        /* ==========================================
+           Back
+        ========================================== */
+
+        .back-link {
+            display: block;
+
+            text-align: center;
+
+            margin-top: 25px;
+
+            color: #2563eb;
+
+            text-decoration: none;
+
+            font-weight: 600;
+
+            font-size: 14px;
+        }
+
+        .back-link:hover {
+            text-decoration: underline;
+        }
+
+
+        /* ==========================================
+           Footer
+        ========================================== */
+
+        footer {
+            text-align: center;
+
+            padding: 20px;
+
+            color: #6b7280;
+
+            font-size: 13px;
+        }
+
+
+        /* ==========================================
+           Responsive
+        ========================================== */
+
+        @media (max-width: 900px) {
+
+            .symptom-grid {
+                grid-template-columns:
+                    repeat(2, 1fr);
+            }
+
+        }
+
+
+        @media (max-width: 600px) {
+
+            .navbar {
+                padding: 0 4%;
+            }
+
+            .brand {
+                font-size: 16px;
+            }
+
+            .dashboard-link {
+                padding: 8px 10px;
+            }
+
+            .main {
+                width: 94%;
+
+                padding-top: 25px;
+            }
+
+            .diagnosis-header h1 {
+                font-size: 28px;
+            }
+
+            .diagnosis-card {
+                padding: 20px;
+            }
+
+            .symptom-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .counter-wrapper {
+                align-items: flex-start;
+
+                flex-direction: column;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<!-- ==========================================
+     Navbar
+========================================== -->
+
+<nav class="navbar">
+
+    <div class="brand">
+
+        <span class="brand-icon">
+            🏥
+        </span>
+
+        AI Healthcare Assistant
+
+    </div>
+
+
+    <a
+        href="{{ url_for('dashboard') }}"
+        class="dashboard-link"
+    >
+
+        ← Dashboard
+
+    </a>
+
+</nav>
+
+
+<!-- ==========================================
+     Main
+========================================== -->
+
+<main class="main">
+
+
+    <!-- ==========================================
+         Header
+    ========================================== -->
+
+    <div class="diagnosis-header">
+
+
+        <div class="diagnosis-icon">
+
+            🩺
+
+        </div>
+
+
+        <h1>
+
+            Symptom Analysis
+
+        </h1>
+
+
+        <p>
+
+            Welcome,
+
+            <span class="user-name">
+                {{ name }}
+            </span>
+
+            👋
+
+        </p>
+
+
+        <p>
+
+            Select the symptoms you are currently
+            experiencing.
+
+        </p>
+
+
+    </div>
+
+
+    <!-- ==========================================
+         Diagnosis Card
+    ========================================== -->
+
+    <div class="diagnosis-card">
+
+
+        <!-- Instructions -->
+
+        <div class="instruction-box">
+
+            <strong>
+                How it works:
+            </strong>
+
+            Select all symptoms that apply to you.
+            The AI model will analyze your selections
+            and provide a possible condition with a
+            confidence score.
+
+        </div>
+
+
+        <!-- ==========================================
+             Form
+        ========================================== -->
+
+        <form
+            action="{{ url_for('predict') }}"
+            method="POST"
+            onsubmit="return showLoading();"
+        >
+
+
+            <!-- Counter -->
+
+            <div class="counter-wrapper">
+
+                <div class="counter-title">
+
+                    Select Symptoms
+
+                </div>
+
+
+                <div
+                    id="symptomCount"
+                    class="symptom-counter"
+                >
+
+                    0 symptom(s) selected
+
+                </div>
+
+            </div>
+
+
+            <!-- ==========================================
+                 Search Symptoms
+            ========================================== -->
+
+            <div class="search-box">
+
+                <input
+                    type="text"
+                    id="symptomSearch"
+                    placeholder="🔍 Search symptoms..."
+                    oninput="searchSymptoms()"
+                >
+
+            </div>
+
+
+            <!-- ==========================================
+                 Symptoms
+            ========================================== -->
+
+            <div
+                class="symptom-grid"
+                id="symptomGrid"
+            >
+
+                {% for symptom in symptoms %}
+
+                <label
+                    class="symptom-card"
+                    data-symptom="{{ symptom.replace('_', ' ').lower() }}"
+                >
+
+                    <input
+                        type="checkbox"
+                        name="symptoms"
+                        value="{{ symptom }}"
+                        onchange="updateSymptomCount()"
+                    >
+
+                    <span class="symptom-name">
+
+                        {{ symptom.replace(
+                            "_",
+                            " "
+                        ).title() }}
+
+                    </span>
+
+                </label>
+
+                {% endfor %}
+
+            </div>
+
+
+            <!-- ==========================================
+                 Analyze Button
+            ========================================== -->
+
+            <div class="button-area">
+
+                <button
+                    type="submit"
+                    id="predictButton"
+                    class="analyze-button"
+                >
+
+                    🔍 Analyze Symptoms
+
+                </button>
+
+
+                <div
+                    id="loadingMessage"
+                    class="loading"
+                >
+
+                    <span class="spinner"></span>
+
+                    Analyzing symptoms, please wait...
+
+                </div>
+
+            </div>
+
+
+        </form>
+
+
+        <!-- ==========================================
+             Medical Information
+        ========================================== -->
+
+        <div class="important-box">
+
+            <h3>
+
+                ⚠️ Important Medical Information
+
+            </h3>
+
+
+            <p>
+
+                This AI system provides educational
+                and informational predictions only.
+
+            </p>
+
+
+            <p>
+
+                The result is not a confirmed medical
+                diagnosis and should not replace advice
+                from a qualified healthcare professional.
+
+            </p>
+
+
+            <p>
+
+                If you have severe, sudden, or worsening
+                symptoms, seek appropriate medical care.
+
+            </p>
+
+        </div>
+
+
+        <!-- ==========================================
+             Back
+        ========================================== -->
+
+        <a
+            href="{{ url_for('dashboard') }}"
+            class="back-link"
+        >
+
+            ← Back to Dashboard
+
+        </a>
+
+
+    </div>
+
+
+</main>
+
+
+<footer>
+
+    © 2026 AI Healthcare Assistant ·
+    Educational Project
+
+</footer>
+
+
+<!-- ==========================================
+     JavaScript
+========================================== -->
+
+<script>
+
+
+    /* ==========================================
+       Update Symptom Counter
+    ========================================== */
+
+    function updateSymptomCount() {
+
+        const checkboxes =
+            document.querySelectorAll(
+                'input[name="symptoms"]:checked'
+            );
+
+
+        const count =
+            checkboxes.length;
+
+
+        document.getElementById(
+            "symptomCount"
+        ).textContent =
+
+            count +
+            " symptom(s) selected";
+
+    }
+
+
+    /* ==========================================
+       Search Symptoms
+    ========================================== */
+
+    function searchSymptoms() {
+
+        const searchInput =
+            document.getElementById(
+                "symptomSearch"
+            );
+
+
+        const search =
+            searchInput.value
+                .toLowerCase()
+                .trim();
+
+
+        const cards =
+            document.querySelectorAll(
+                ".symptom-card"
+            );
+
+
+        cards.forEach(function(card) {
+
+            const symptom =
+                card.dataset.symptom;
+
+
+            if (
+                symptom.includes(search)
+            ) {
+
+                card.style.display =
+                    "flex";
+
+            } else {
+
+                card.style.display =
+                    "none";
+
+            }
+
+        });
+
+    }
+
+
+    /* ==========================================
+       Loading
+    ========================================== */
+
+    function showLoading() {
+
+        const selected =
+            document.querySelectorAll(
+                'input[name="symptoms"]:checked'
+            );
+
+
+        /* Prevent empty submission */
+
+        if (selected.length === 0) {
+
+            alert(
+                "Please select at least one symptom."
+            );
+
+            return false;
+
+        }
+
+
+        const button =
+            document.getElementById(
+                "predictButton"
+            );
+
+
+        const loading =
+            document.getElementById(
+                "loadingMessage"
+            );
+
+
+        button.disabled = true;
+
+
+        button.textContent =
+            "Analyzing...";
+
+
+        loading.style.display =
+            "block";
+
+
+        return true;
+
+    }
+
+
+    /* ==========================================
+       Initial Counter
+    ========================================== */
+
+    updateSymptomCount();
+
+
+</script>
+
+
+</body>
+
+</html>
