@@ -16,15 +16,25 @@ from werkzeug.security import (
 from predict import predict_with_confidence
 
 import sqlite3
+import os
+
+try:
+    import psycopg2
+    from psycopg2.extras import RealDictCursor
+    from psycopg2 import IntegrityError as PostgresIntegrityError
+except ImportError:
+    psycopg2 = None
+    RealDictCursor = None
+    PostgresIntegrityError = Exception
 from datetime import datetime
 import pandas as pd
-
+from dotenv import load_dotenv
 from io import BytesIO
 
 from reportlab.lib.pagesizes import A4
 from reportlab.pdfgen import canvas
 
-
+load_dotenv()
 # ==========================================
 # Flask Application
 # ==========================================
@@ -561,10 +571,57 @@ disease_info = {
 # Database Connection
 # ==========================================
 
+class PostgreSQLConnection:
+    """Small compatibility wrapper so existing SQLite-style code can
+    continue using connection.execute(...), commit(), close(), fetchone()
+    and fetchall() when PostgreSQL is enabled."""
+
+    def __init__(self, url):
+        if psycopg2 is None:
+            raise RuntimeError(
+                "psycopg2-binary is required when DATABASE_URL is set."
+            )
+
+        self.connection = psycopg2.connect(
+            url,
+            cursor_factory=RealDictCursor
+        )
+
+    def execute(self, query, params=None):
+        # PostgreSQL uses %s placeholders, while the original app uses ?.
+        query = query.replace("?", "%s")
+        cursor = self.connection.cursor()
+
+        if params is None:
+            cursor.execute(query)
+        else:
+            cursor.execute(query, params)
+
+        return cursor
+
+    def commit(self):
+        self.connection.commit()
+
+    def close(self):
+        self.connection.close()
+
+
 def get_db_connection():
 
-    connection = sqlite3.connect(
+    database_url = os.getenv("DATABASE_URL")
+
+    # Render and local .env can use PostgreSQL.
+    if database_url:
+        return PostgreSQLConnection(database_url)
+
+    # Without DATABASE_URL, keep local SQLite support.
+    database_path = os.path.join(
+        app.root_path,
         "database.db"
+    )
+
+    connection = sqlite3.connect(
+        database_path
     )
 
     connection.row_factory = sqlite3.Row
@@ -579,97 +636,103 @@ def get_db_connection():
 def create_tables():
 
     connection = get_db_connection()
+    database_url = os.getenv("DATABASE_URL")
 
+    if database_url:
 
-    # ==========================================
-    # Users Table
-    # ==========================================
+        # ==========================================
+        # PostgreSQL Tables
+        # ==========================================
 
-    connection.execute("""
-        CREATE TABLE IF NOT EXISTS users (
+        connection.execute("""
+            CREATE TABLE IF NOT EXISTS users (
+                id SERIAL PRIMARY KEY,
+                name TEXT NOT NULL,
+                email TEXT UNIQUE NOT NULL,
+                password TEXT NOT NULL
+            )
+        """)
 
-            id INTEGER PRIMARY KEY AUTOINCREMENT,
+        connection.execute("""
+            CREATE TABLE IF NOT EXISTS diagnosis_history (
+                id SERIAL PRIMARY KEY,
+                user_id INTEGER NOT NULL,
+                disease TEXT NOT NULL,
+                confidence REAL NOT NULL,
+                date TEXT NOT NULL,
+                symptoms TEXT,
+                FOREIGN KEY (user_id) REFERENCES users(id)
+            )
+        """)
 
-            name TEXT NOT NULL,
+        connection.execute("""
+            CREATE TABLE IF NOT EXISTS diet_history (
+                id SERIAL PRIMARY KEY,
+                user_id INTEGER NOT NULL,
+                age INTEGER NOT NULL,
+                gender TEXT NOT NULL,
+                height REAL NOT NULL,
+                weight REAL NOT NULL,
+                goal TEXT NOT NULL,
+                activity TEXT NOT NULL,
+                diet_type TEXT NOT NULL,
+                equipment TEXT NOT NULL,
+                calories INTEGER NOT NULL,
+                protein_min INTEGER NOT NULL,
+                protein_max INTEGER NOT NULL,
+                date TEXT NOT NULL,
+                FOREIGN KEY (user_id) REFERENCES users(id)
+            )
+        """)
 
-            email TEXT UNIQUE NOT NULL,
+    else:
 
-            password TEXT NOT NULL
+        # ==========================================
+        # Local SQLite Tables
+        # ==========================================
 
-        )
-    """)
+        connection.execute("""
+            CREATE TABLE IF NOT EXISTS users (
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                name TEXT NOT NULL,
+                email TEXT UNIQUE NOT NULL,
+                password TEXT NOT NULL
+            )
+        """)
 
+        connection.execute("""
+            CREATE TABLE IF NOT EXISTS diagnosis_history (
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                user_id INTEGER NOT NULL,
+                disease TEXT NOT NULL,
+                confidence REAL NOT NULL,
+                date TEXT NOT NULL,
+                symptoms TEXT,
+                FOREIGN KEY (user_id) REFERENCES users(id)
+            )
+        """)
 
-    # ==========================================
-    # Diagnosis History Table
-    # ==========================================
-
-    connection.execute("""
-        CREATE TABLE IF NOT EXISTS diagnosis_history (
-
-            id INTEGER PRIMARY KEY AUTOINCREMENT,
-
-            user_id INTEGER NOT NULL,
-
-            disease TEXT NOT NULL,
-
-            confidence REAL NOT NULL,
-
-            date TEXT NOT NULL,
-
-            symptoms TEXT,
-
-            FOREIGN KEY (user_id)
-            REFERENCES users(id)
-
-        )
-    """)
-
-
-    # ==========================================
-    # Diet History Table
-    # ==========================================
-
-    connection.execute("""
-        CREATE TABLE IF NOT EXISTS diet_history (
-
-            id INTEGER PRIMARY KEY AUTOINCREMENT,
-
-            user_id INTEGER NOT NULL,
-
-            age INTEGER NOT NULL,
-
-            gender TEXT NOT NULL,
-
-            height REAL NOT NULL,
-
-            weight REAL NOT NULL,
-
-            goal TEXT NOT NULL,
-
-            activity TEXT NOT NULL,
-
-            diet_type TEXT NOT NULL,
-
-            equipment TEXT NOT NULL,
-
-            calories INTEGER NOT NULL,
-
-            protein_min INTEGER NOT NULL,
-
-            protein_max INTEGER NOT NULL,
-
-            date TEXT NOT NULL,
-
-            FOREIGN KEY (user_id)
-            REFERENCES users(id)
-
-        )
-    """)
-
+        connection.execute("""
+            CREATE TABLE IF NOT EXISTS diet_history (
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                user_id INTEGER NOT NULL,
+                age INTEGER NOT NULL,
+                gender TEXT NOT NULL,
+                height REAL NOT NULL,
+                weight REAL NOT NULL,
+                goal TEXT NOT NULL,
+                activity TEXT NOT NULL,
+                diet_type TEXT NOT NULL,
+                equipment TEXT NOT NULL,
+                calories INTEGER NOT NULL,
+                protein_min INTEGER NOT NULL,
+                protein_max INTEGER NOT NULL,
+                date TEXT NOT NULL,
+                FOREIGN KEY (user_id) REFERENCES users(id)
+            )
+        """)
 
     connection.commit()
-
     connection.close()
 
 
@@ -726,8 +789,25 @@ def register():
 
         connection = get_db_connection()
 
-
+        # ==========================================
+        # DEBUG: Verify Render PostgreSQL Connection
+        # ==========================================
         try:
+            print("========== REGISTER DEBUG ==========")
+
+            debug_info = connection.execute("""
+                SELECT
+                    current_database(),
+                    current_user,
+                    inet_server_addr(),
+                    inet_server_port()
+            """).fetchone()
+
+            print("DATABASE:", debug_info["current_database"])
+            print("USER:", debug_info["current_user"])
+            print("SERVER:", debug_info["inet_server_addr"])
+            print("PORT:", debug_info["inet_server_port"])
+            print("REGISTERING EMAIL:", email)
 
             connection.execute(
                 """
@@ -745,8 +825,31 @@ def register():
 
             connection.commit()
 
+            # ==========================================
+            # DEBUG: Confirm User Was Actually Saved
+            # ==========================================
+            print("REGISTER INSERT COMMITTED")
 
-        except sqlite3.IntegrityError:
+            check_user = connection.execute(
+                """
+                SELECT id, name, email
+                FROM users
+                WHERE email = ?
+                """,
+                (email,)
+            ).fetchone()
+
+            print("INSERTED USER:", check_user)
+
+            total_users = connection.execute(
+                "SELECT COUNT(*) AS total FROM users"
+            ).fetchone()
+
+            print("TOTAL USERS:", total_users["total"])
+            print("====================================")
+
+
+        except (sqlite3.IntegrityError, PostgresIntegrityError):
 
             connection.close()
 
@@ -1232,6 +1335,8 @@ def diagnosis_detail(history_id):
 )
 def predict():
 
+    selected_symptoms = []
+
     if not login_required():
 
         return redirect(
@@ -1247,6 +1352,13 @@ def predict():
         "symptoms"
     )
 
+    if not selected_symptoms:
+
+        selected_symptoms = session.get(
+            "last_symptoms",
+            []
+        )
+
 
     # ==========================================
     # Check Symptoms
@@ -1258,34 +1370,28 @@ def predict():
             url_for("diagnosis")
         )
 
-
     # ==========================================
     # AI Prediction
     # ==========================================
 
-    disease, confidence = (
-        predict_with_confidence(
-            selected_symptoms
+    disease, confidence = predict_with_confidence(
+        selected_symptoms
+    )
+
+    confidence = float(
+        round(
+            float(confidence),
+            2
         )
     )
-
-
-    confidence = round(
-        confidence,
-        2
-    )
-
 
     # ==========================================
     # Save Last Prediction
     # ==========================================
 
     session["last_disease"] = disease
-
     session["last_confidence"] = confidence
-
     session["last_symptoms"] = selected_symptoms
-
 
     # ==========================================
     # Save Diagnosis History
@@ -1293,83 +1399,74 @@ def predict():
 
     connection = get_db_connection()
 
-    try:
-        cursor = connection.execute(
-            """
-            INSERT INTO diagnosis_history
-            (
-                user_id,
-                disease,
-                confidence,
-                date,
-                symptoms
-            )
-            VALUES (?, ?, ?, ?, ?)
-            """,
-            (
-                session["user_id"],
-                disease,
-                confidence,
-                datetime.now().strftime(
-                    "%Y-%m-%d %H:%M:%S"
-                ),
-                ", ".join(
-                    selected_symptoms
-                )
+    connection.execute(
+        """
+        INSERT INTO diagnosis_history
+        (
+            user_id,
+            disease,
+            confidence,
+            date,
+            symptoms
+        )
+        VALUES (?, ?, ?, ?, ?)
+        """,
+        (
+            session["user_id"],
+            disease,
+            confidence,
+            datetime.now().strftime(
+                "%Y-%m-%d %H:%M:%S"
+            ),
+            ", ".join(
+                selected_symptoms
             )
         )
+    )
 
-        connection.commit()
-
-        # Save newly created history ID
-        session["last_history_id"] = cursor.lastrowid
-
-    finally:
-        connection.close()
+    connection.commit()
+    connection.close()
 
     # ==========================================
     # Disease Information
     # ==========================================
 
     info = disease_info.get(
-
         disease,
-
         {
             "description": (
-
                 "The AI model identified this "
                 "condition as a possible match "
                 "based on the selected symptoms."
-
             ),
-
             "precautions": [
-
                 "Monitor your symptoms",
-
                 "Maintain adequate hydration "
                 "and rest",
-
                 "Maintain good personal hygiene",
-
                 "Consult a qualified healthcare "
                 "professional for proper evaluation"
-
             ],
-
             "warning": (
-
                 "This result is not a confirmed "
                 "diagnosis. Seek professional "
                 "medical advice, especially if "
                 "symptoms are severe, persistent, "
                 "or worsening."
-
             )
-
         }
+    )
 
+    # ==========================================
+    # Show Result
+    # ==========================================
+
+    return render_template(
+        "result.html",
+        disease=disease,
+        confidence=confidence,
+        info=info,
+        selected_symptoms=selected_symptoms
     )
 
 
@@ -2381,12 +2478,13 @@ def logout():
 # Start Application
 # ==========================================
 
-# Create database tables when the application starts
-create_tables()
-
-
 if __name__ == "__main__":
 
+    create_tables()
+
+
     app.run(
+
         debug=True
+
     )
