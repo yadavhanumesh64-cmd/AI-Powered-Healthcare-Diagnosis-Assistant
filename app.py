@@ -15,8 +15,9 @@ from werkzeug.security import (
 
 from predict import predict_with_confidence
 
-import sqlite3
 import os
+import psycopg2
+from psycopg2.extras import RealDictCursor
 from datetime import datetime
 import pandas as pd
 
@@ -559,21 +560,34 @@ disease_info = {
 
 }
 # ==========================================
-# Database Connection
+# Database Connection - PostgreSQL
 # ==========================================
 
 def get_db_connection():
 
-    database_path = os.path.join(
-        app.root_path,
-        "database.db"
-    )
+    database_url = os.getenv("DATABASE_URL")
 
-    connection = sqlite3.connect(
-        database_path
-    )
+    if not database_url:
+        raise RuntimeError(
+            "DATABASE_URL environment variable is not set. "
+            "Add your Render PostgreSQL Internal Database URL "
+            "as DATABASE_URL in the web service Environment settings."
+        )
 
-    connection.row_factory = sqlite3.Row
+    # Render may provide postgres:// on some setups.
+    # psycopg2 expects postgresql://.
+    if database_url.startswith("postgres://"):
+        database_url = database_url.replace(
+            "postgres://",
+            "postgresql://",
+            1
+        )
+
+    connection = psycopg2.connect(
+        database_url,
+        sslmode="require",
+        cursor_factory=RealDictCursor
+    )
 
     return connection
 
@@ -586,97 +600,114 @@ def create_tables():
 
     connection = get_db_connection()
 
+    try:
 
-    # ==========================================
-    # Users Table
-    # ==========================================
+        # ==========================================
+        # Users Table
+        # ==========================================
 
-    connection.execute("""
-        CREATE TABLE IF NOT EXISTS users (
+        connection.execute("""
+            CREATE TABLE IF NOT EXISTS users (
 
-            id INTEGER PRIMARY KEY AUTOINCREMENT,
+                id SERIAL PRIMARY KEY,
 
-            name TEXT NOT NULL,
+                name TEXT NOT NULL,
 
-            email TEXT UNIQUE NOT NULL,
+                email TEXT UNIQUE NOT NULL,
 
-            password TEXT NOT NULL
+                password TEXT NOT NULL
 
-        )
-    """)
+            )
+        """)
+
+        # ==========================================
+        # Diagnosis History Table
+        # ==========================================
+
+        connection.execute("""
+            CREATE TABLE IF NOT EXISTS diagnosis_history (
+
+                id SERIAL PRIMARY KEY,
+
+                user_id INTEGER NOT NULL,
+
+                disease TEXT NOT NULL,
+
+                confidence DOUBLE PRECISION NOT NULL,
+
+                date TEXT NOT NULL,
+
+                symptoms TEXT,
+
+                FOREIGN KEY (user_id)
+                REFERENCES users(id)
+                ON DELETE CASCADE
+
+            )
+        """)
+
+        # ==========================================
+        # Diet History Table
+        # ==========================================
+
+        connection.execute("""
+            CREATE TABLE IF NOT EXISTS diet_history (
+
+                id SERIAL PRIMARY KEY,
+
+                user_id INTEGER NOT NULL,
+
+                age INTEGER NOT NULL,
+
+                gender TEXT NOT NULL,
+
+                height DOUBLE PRECISION NOT NULL,
+
+                weight DOUBLE PRECISION NOT NULL,
+
+                goal TEXT NOT NULL,
+
+                activity TEXT NOT NULL,
+
+                diet_type TEXT NOT NULL,
+
+                equipment TEXT NOT NULL,
+
+                calories INTEGER NOT NULL,
+
+                protein_min INTEGER NOT NULL,
+
+                protein_max INTEGER NOT NULL,
+
+                date TEXT NOT NULL,
+
+                FOREIGN KEY (user_id)
+                REFERENCES users(id)
+                ON DELETE CASCADE
+
+            )
+        """)
+
+        connection.commit()
+
+    except Exception:
+
+        connection.rollback()
+        raise
+
+    finally:
+
+        connection.close()
 
 
-    # ==========================================
-    # Diagnosis History Table
-    # ==========================================
+# ==========================================
+# Initialize Database on Render Startup
+# ==========================================
 
-    connection.execute("""
-        CREATE TABLE IF NOT EXISTS diagnosis_history (
-
-            id INTEGER PRIMARY KEY AUTOINCREMENT,
-
-            user_id INTEGER NOT NULL,
-
-            disease TEXT NOT NULL,
-
-            confidence REAL NOT NULL,
-
-            date TEXT NOT NULL,
-
-            symptoms TEXT,
-
-            FOREIGN KEY (user_id)
-            REFERENCES users(id)
-
-        )
-    """)
-
-
-    # ==========================================
-    # Diet History Table
-    # ==========================================
-
-    connection.execute("""
-        CREATE TABLE IF NOT EXISTS diet_history (
-
-            id INTEGER PRIMARY KEY AUTOINCREMENT,
-
-            user_id INTEGER NOT NULL,
-
-            age INTEGER NOT NULL,
-
-            gender TEXT NOT NULL,
-
-            height REAL NOT NULL,
-
-            weight REAL NOT NULL,
-
-            goal TEXT NOT NULL,
-
-            activity TEXT NOT NULL,
-
-            diet_type TEXT NOT NULL,
-
-            equipment TEXT NOT NULL,
-
-            calories INTEGER NOT NULL,
-
-            protein_min INTEGER NOT NULL,
-
-            protein_max INTEGER NOT NULL,
-
-            date TEXT NOT NULL,
-
-            FOREIGN KEY (user_id)
-            REFERENCES users(id)
-
-        )
-    """)
-
-
-    connection.commit()
-
-    connection.close()
+# IMPORTANT:
+# Gunicorn imports app.py on Render, so this must run
+# outside the __main__ block.
+create_tables()
 
 
 # ==========================================
@@ -739,7 +770,7 @@ def register():
                 """
                 INSERT INTO users
                 (name, email, password)
-                VALUES (?, ?, ?)
+                VALUES (%s, %s, %s)
                 """,
 
                 (
@@ -752,7 +783,7 @@ def register():
             connection.commit()
 
 
-        except sqlite3.IntegrityError:
+        except psycopg2.IntegrityError:
 
             connection.close()
 
@@ -799,7 +830,7 @@ def login():
             """
             SELECT *
             FROM users
-            WHERE email = ?
+            WHERE email = %s
             """,
 
             (email,)
@@ -866,7 +897,7 @@ def dashboard():
         """
         SELECT COUNT(*) AS total
         FROM diagnosis_history
-        WHERE user_id = ?
+        WHERE user_id = %s
         """,
 
         (session["user_id"],)
@@ -881,7 +912,7 @@ def dashboard():
         """
         SELECT disease, confidence, date
         FROM diagnosis_history
-        WHERE user_id = ?
+        WHERE user_id = %s
         ORDER BY id DESC
         LIMIT 1
         """,
@@ -898,7 +929,7 @@ def dashboard():
         """
         SELECT disease, COUNT(*) AS count
         FROM diagnosis_history
-        WHERE user_id = ?
+        WHERE user_id = %s
         GROUP BY disease
         ORDER BY count DESC
         """,
@@ -915,7 +946,7 @@ def dashboard():
         """
         SELECT disease, COUNT(*) AS count
         FROM diagnosis_history
-        WHERE user_id = ?
+        WHERE user_id = %s
         GROUP BY disease
         ORDER BY count DESC
         LIMIT 1
@@ -1043,7 +1074,7 @@ def history():
             confidence,
             date
         FROM diagnosis_history
-        WHERE user_id = ?
+        WHERE user_id = %s
         ORDER BY id DESC
         """,
 
@@ -1089,7 +1120,7 @@ def delete_history(history_id):
     connection.execute(
         """
         DELETE FROM diagnosis_history
-        WHERE id = ? AND user_id = ?
+        WHERE id = %s AND user_id = %s
         """,
 
         (
@@ -1130,7 +1161,7 @@ def diagnosis_detail(history_id):
             date,
             symptoms
         FROM diagnosis_history
-        WHERE id = ? AND user_id = ?
+        WHERE id = %s AND user_id = %s
         """,
         (
             history_id,
@@ -1303,7 +1334,8 @@ def predict():
             date,
             symptoms
         )
-        VALUES (?, ?, ?, ?, ?)
+        VALUES (%s, %s, %s, %s, %s)
+        RETURNING id
         """,
         (
             session["user_id"],
@@ -1322,7 +1354,9 @@ def predict():
     # Get Newly Created History ID
     # ==========================================
 
-    history_id = cursor.lastrowid
+    history_row = cursor.fetchone()
+
+    history_id = history_row["id"]
 
     # ==========================================
     # Save History ID in Session
@@ -1415,7 +1449,7 @@ def download_history_report(history_id):
             date,
             symptoms
         FROM diagnosis_history
-        WHERE id = ? AND user_id = ?
+        WHERE id = %s AND user_id = %s
         """,
 
         (
@@ -1998,7 +2032,7 @@ def diet_planner():
             protein_max,
             date
         )
-        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+        VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s)
         """,
 
         (
@@ -2166,7 +2200,7 @@ def diet_history():
             protein_max,
             date
         FROM diet_history
-        WHERE user_id = ?
+        WHERE user_id = %s
         ORDER BY id DESC
         """,
 
@@ -2215,7 +2249,7 @@ def delete_diet_history(history_id):
 
         """
         DELETE FROM diet_history
-        WHERE id = ? AND user_id = ?
+        WHERE id = %s AND user_id = %s
         """,
 
         (
@@ -2278,7 +2312,7 @@ def diet_history_detail(history_id):
             protein_max,
             date
         FROM diet_history
-        WHERE id = ? AND user_id = ?
+        WHERE id = %s AND user_id = %s
         """,
 
         (
@@ -2374,11 +2408,8 @@ def logout():
 
 if __name__ == "__main__":
 
-    create_tables()
-
-
     app.run(
-
+        host="0.0.0.0",
+        port=int(os.getenv("PORT", 5000)),
         debug=True
-
     )
