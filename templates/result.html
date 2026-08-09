@@ -8,8 +8,7 @@
     <meta name="viewport"
           content="width=device-width, initial-scale=1.0">
 
-    <title>Diagnosis Result | AI Healthcare Assistant</title>
-
+    <title>Diagnosis Result</title>
 
     <style>
 
@@ -18,639 +17,95 @@
         }
 
         body {
-
             margin: 0;
-
             font-family: Arial, sans-serif;
-
-            background: #f5f9fc;
-
+            background: #f4f7fb;
             color: #1f2937;
         }
 
-
-        /* ==========================================
-           Navbar
-        ========================================== */
-
-        .navbar {
-
-            height: 70px;
-
-            background: white;
-
-            border-bottom: 1px solid #e5e7eb;
-
-            display: flex;
-
-            align-items: center;
-
-            justify-content: space-between;
-
-            padding: 0 6%;
+        .container {
+            width: min(900px, 92%);
+            margin: 40px auto;
         }
 
-
-        .brand {
-
-            display: flex;
-
-            align-items: center;
-
-            gap: 10px;
-
-            font-size: 20px;
-
-            font-weight: 700;
-
-            color: #2563eb;
-        }
-
-
-        .brand-icon {
-
-            font-size: 30px;
-        }
-
-
-        .dashboard-link {
-
-            text-decoration: none;
-
-            color: #374151;
-
-            padding: 9px 15px;
-
-            border: 1px solid #dbe3ea;
-
-            border-radius: 8px;
-
-            font-size: 14px;
-
-            font-weight: 600;
-        }
-
-
-        .dashboard-link:hover {
-
-            color: #2563eb;
-
-            border-color: #2563eb;
-        }
-
-
-        /* ==========================================
-           Main
-        ========================================== */
-
-        .main {
-
-            width: 90%;
-
-            max-width: 1000px;
-
-            margin: auto;
-
-            padding: 40px 0 60px;
-        }
-
-
-        /* ==========================================
-           Header
-        ========================================== */
-
-        .result-header {
-
-            text-align: center;
-
-            margin-bottom: 30px;
-        }
-
-
-        .result-icon {
-
-            width: 80px;
-
-            height: 80px;
-
-            margin: 0 auto 18px;
-
-            border-radius: 20px;
-
-            background: #dbeafe;
-
-            display: flex;
-
-            align-items: center;
-
-            justify-content: center;
-
-            font-size: 45px;
-        }
-
-
-        .result-header h1 {
-
-            margin: 0 0 10px;
-
-            font-size: 34px;
-        }
-
-
-        .result-header p {
-
-            margin: 0;
-
-            color: #6b7280;
-
-        }
-
-
-        /* ==========================================
-           Result Card
-        ========================================== */
-
-        .result-card {
-
-            background: white;
-
-            border: 1px solid #e5e7eb;
-
-            border-radius: 20px;
-
+        .card {
+            background: #ffffff;
+            border-radius: 18px;
             padding: 30px;
-
-            box-shadow:
-                0 8px 25px rgba(
-                    0,
-                    0,
-                    0,
-                    0.04
-                );
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            margin-bottom: 22px;
         }
 
-
-        /* ==========================================
-           Disease Box
-        ========================================== */
-
-        .disease-box {
-
+        .header {
             text-align: center;
-
-            padding: 30px;
-
-            border-radius: 16px;
-
-            background: #eff6ff;
-
-            border: 1px solid #dbeafe;
-
-            margin-bottom: 25px;
         }
 
-
-        .possible-label {
-
-            color: #6b7280;
-
-            font-size: 14px;
-
-            margin-bottom: 10px;
+        .icon {
+            font-size: 52px;
         }
 
-
-        .disease-name {
-
-            font-size: 30px;
-
-            color: #1d4ed8;
-
-            margin: 0 0 12px;
-
-            word-break: break-word;
+        h1 {
+            margin: 8px 0;
         }
 
+        h2 {
+            margin-top: 0;
+        }
 
         .confidence {
-
-            font-size: 32px;
-
+            font-size: 30px;
             font-weight: 700;
-
-            color: #2563eb;
-
+            margin: 12px 0;
         }
 
-
-        .confidence-label {
-
-            color: #6b7280;
-
-            font-size: 13px;
-
-            margin-top: 5px;
+        .condition {
+            background: #eef6ff;
+            border-radius: 12px;
+            padding: 18px;
+            margin: 20px 0;
         }
 
-
-        /* ==========================================
-           Confidence Bar
-        ========================================== */
-
-        .confidence-bar {
-
-            width: 100%;
-
-            height: 10px;
-
-            background: #dbeafe;
-
-            border-radius: 20px;
-
-            overflow: hidden;
-
-            margin-top: 18px;
-        }
-
-
-        .confidence-fill {
-
-            height: 100%;
-
-            background: #2563eb;
-
-            border-radius: 20px;
-
-            width: {{ confidence }}%;
-        }
-
-
-        /* ==========================================
-           Sections
-        ========================================== */
-
-        .section {
-
-            border: 1px solid #e5e7eb;
-
-            border-radius: 14px;
-
-            padding: 22px;
-
-            margin-top: 20px;
-
-            background: white;
-        }
-
-
-        .section h2 {
-
-            margin: 0 0 15px;
-
-            font-size: 20px;
-        }
-
-
-        .section p {
-
-            color: #4b5563;
-
-            line-height: 1.7;
-
-            margin: 0;
-        }
-
-
-        /* ==========================================
-           Symptoms
-        ========================================== */
-
-        .symptom-list {
-
-            display: flex;
-
-            flex-wrap: wrap;
-
-            gap: 10px;
-        }
-
-
-        .symptom {
-
-            padding: 8px 13px;
-
-            background: #eff6ff;
-
-            color: #1d4ed8;
-
-            border: 1px solid #dbeafe;
-
-            border-radius: 20px;
-
-            font-size: 14px;
-
-        }
-
-
-        /* ==========================================
-           Precautions
-        ========================================== */
-
-        .precautions {
-
-            padding-left: 22px;
-
-            margin: 0;
-        }
-
-
+        .symptoms li,
         .precautions li {
-
-            margin-bottom: 11px;
-
-            color: #4b5563;
-
+            margin-bottom: 9px;
             line-height: 1.5;
         }
 
-
-        /* ==========================================
-           Warning
-        ========================================== */
-
         .warning {
-
-            margin-top: 25px;
-
-            padding: 20px;
-
-            border-radius: 12px;
-
             background: #fff7ed;
-
             border: 1px solid #fed7aa;
-
-            color: #92400e;
-
+            color: #9a3412;
+            padding: 16px;
+            border-radius: 12px;
             line-height: 1.6;
         }
 
-
-        .warning strong {
-
-            display: block;
-
-            margin-bottom: 8px;
-
-        }
-
-
-        .warning p {
-
-            margin: 0;
-        }
-
-
-        /* ==========================================
-           Disclaimer
-        ========================================== */
-
-        .disclaimer {
-
-            margin-top: 20px;
-
-            padding: 20px;
-
-            border-radius: 12px;
-
-            background: #f8fafc;
-
-            border: 1px solid #e5e7eb;
-
-            color: #6b7280;
-
-            font-size: 13px;
-
-            line-height: 1.7;
-        }
-
-
-        .disclaimer strong {
-
-            color: #374151;
-        }
-
-
-        /* ==========================================
-           Buttons
-        ========================================== */
-
-        .buttons {
-
+        .actions {
             display: flex;
-
+            gap: 12px;
             justify-content: center;
-
             flex-wrap: wrap;
-
-            gap: 10px;
-
-            margin-top: 30px;
+            margin-top: 25px;
         }
 
-
-        .buttons a,
-        .buttons button {
-
+        .btn {
             display: inline-block;
-
             padding: 11px 18px;
-
-            border-radius: 8px;
-
+            border-radius: 9px;
             text-decoration: none;
-
-            border: 1px solid #dbe3ea;
-
-            cursor: pointer;
-
-            font-size: 14px;
-
-            font-weight: 600;
-
-            background: white;
-
-            color: #374151;
+            border: 1px solid #d1d5db;
+            color: #111827;
+            background: #ffffff;
         }
 
-
-        .buttons a:hover,
-        .buttons button:hover {
-
+        .btn.primary {
+            background: #2563eb;
+            color: #ffffff;
             border-color: #2563eb;
-
-            color: #2563eb;
         }
 
-
-        .primary-button {
-
-            background: #2563eb !important;
-
-            color: white !important;
-
-            border-color: #2563eb !important;
-        }
-
-
-        .primary-button:hover {
-
-            background: #1d4ed8 !important;
-
-            color: white !important;
-        }
-
-
-        /* ==========================================
-           Footer
-        ========================================== */
-
-        footer {
-
-            text-align: center;
-
-            padding: 20px;
-
+        .empty {
             color: #6b7280;
-
-            font-size: 13px;
-        }
-
-
-        /* ==========================================
-           Responsive
-        ========================================== */
-
-        @media (max-width: 600px) {
-
-            .navbar {
-
-                padding: 0 4%;
-            }
-
-
-            .brand {
-
-                font-size: 16px;
-            }
-
-
-            .dashboard-link {
-
-                padding: 8px 10px;
-
-                font-size: 13px;
-            }
-
-
-            .main {
-
-                width: 94%;
-
-                padding-top: 25px;
-            }
-
-
-            .result-header h1 {
-
-                font-size: 28px;
-            }
-
-
-            .result-card {
-
-                padding: 20px;
-            }
-
-
-            .disease-box {
-
-                padding: 25px 15px;
-            }
-
-
-            .disease-name {
-
-                font-size: 24px;
-            }
-
-
-            .confidence {
-
-                font-size: 28px;
-            }
-
-
-            .buttons {
-
-                flex-direction: column;
-            }
-
-
-            .buttons a,
-            .buttons button {
-
-                width: 100%;
-
-                text-align: center;
-            }
-
-        }
-
-
-        /* ==========================================
-           Print
-        ========================================== */
-
-        @media print {
-
-            body {
-
-                background: white;
-            }
-
-
-            .navbar,
-            .buttons,
-            footer {
-
-                display: none;
-            }
-
-
-            .main {
-
-                width: 100%;
-
-                padding: 0;
-            }
-
-
-            .result-card {
-
-                border: none;
-
-                box-shadow: none;
-
-                padding: 0;
-            }
-
-
-            .section {
-
-                break-inside: avoid;
-            }
-
         }
 
     </style>
@@ -661,383 +116,221 @@
 <body>
 
 
-<!-- ==========================================
-     Navbar
-========================================== -->
-
-<nav class="navbar">
-
-
-    <div class="brand">
-
-        <span class="brand-icon">
-            🏥
-        </span>
-
-        AI Healthcare Assistant
-
-    </div>
-
-
-    <a
-        href="{{ url_for('dashboard') }}"
-        class="dashboard-link"
-    >
-
-        ← Dashboard
-
-    </a>
-
-
-</nav>
-
-
-<!-- ==========================================
-     Main
-========================================== -->
-
-<main class="main">
+<div class="container">
 
 
     <!-- ==========================================
          Header
-    ========================================== -->
+    =========================================== -->
 
-    <div class="result-header">
+    <div class="card header">
 
-
-        <div class="result-icon">
-
+        <div class="icon">
             🩺
-
         </div>
 
-
         <h1>
-
-            Prediction Result
-
+            AI Healthcare Diagnosis Result
         </h1>
 
-
         <p>
-
-            AI-assisted symptom analysis
-
+            Possible condition based on the
+            selected symptoms
         </p>
-
 
     </div>
 
 
     <!-- ==========================================
-         Result Card
-    ========================================== -->
+         Prediction Result
+    =========================================== -->
 
-    <div class="result-card">
+    <div class="card">
+
+        <div class="condition">
+
+            <h2>
+                Possible Condition
+            </h2>
+
+            <div
+                style="
+                    font-size:24px;
+                    font-weight:700;
+                "
+            >
+                {{ disease }}
+            </div>
+
+        </div>
 
 
         <!-- ==========================================
-             Disease Result
-        ========================================== -->
+             Confidence
+        =========================================== -->
 
-        <div class="disease-box">
+        <h2>
+            Model Confidence
+        </h2>
 
-
-            <div class="possible-label">
-
-                Possible Condition
-
-            </div>
-
-
-            <h2 class="disease-name">
-
-                {{ disease }}
-
-            </h2>
-
-
-            <div class="confidence">
-
-                {{ confidence }}%
-
-            </div>
-
-
-            <div class="confidence-label">
-
-                Model Confidence
-
-            </div>
-
-
-            <div class="confidence-bar">
-
-                <div class="confidence-fill"></div>
-
-            </div>
-
-
+        <div class="confidence">
+            {{ confidence }}%
         </div>
 
 
         <!-- ==========================================
              Selected Symptoms
-        ========================================== -->
+        =========================================== -->
 
-        <div class="section">
+        <h2>
+            Selected Symptoms
+        </h2>
 
+        {% if selected_symptoms %}
 
-            <h2>
+        <ul class="symptoms">
 
-                🔍 Selected Symptoms
+            {% for symptom in selected_symptoms %}
 
-            </h2>
+            <li>
+                {{ symptom.replace('_', ' ').title() }}
+            </li>
 
+            {% endfor %}
 
-            {% if selected_symptoms %}
+        </ul>
 
+        {% else %}
 
-                <div class="symptom-list">
+        <p class="empty">
+            No symptoms available.
+        </p>
 
-
-                    {% for symptom in selected_symptoms %}
-
-
-                        <span class="symptom">
-
-                            {{ symptom.replace(
-                                '_',
-                                ' '
-                            ).title() }}
-
-                        </span>
-
-
-                    {% endfor %}
-
-
-                </div>
-
-
-            {% else %}
-
-
-                <p>
-
-                    No symptoms were recorded.
-
-                </p>
-
-
-            {% endif %}
-
-
-        </div>
-
-
-        <!-- ==========================================
-             About Condition
-        ========================================== -->
-
-        <div class="section">
-
-
-            <h2>
-
-                🩺 About This Condition
-
-            </h2>
-
-
-            <p>
-
-                {{ info.description }}
-
-            </p>
-
-
-        </div>
-
-
-        <!-- ==========================================
-             Precautions
-        ========================================== -->
-
-        <div class="section">
-
-
-            <h2>
-
-                🛡️ General Precautions
-
-            </h2>
-
-
-            {% if info.precautions %}
-
-
-                <ul class="precautions">
-
-
-                    {% for precaution
-                       in info.precautions %}
-
-
-                        <li>
-
-                            {{ precaution }}
-
-                        </li>
-
-
-                    {% endfor %}
-
-
-                </ul>
-
-
-            {% else %}
-
-
-                <p>
-
-                    Please consult a qualified
-                    healthcare professional for
-                    appropriate guidance.
-
-                </p>
-
-
-            {% endif %}
-
-
-        </div>
-
-
-        <!-- ==========================================
-             Warning
-        ========================================== -->
-
-        <div class="warning">
-
-
-            <strong>
-
-                ⚠️ When to Seek Medical Help
-
-            </strong>
-
-
-            <p>
-
-                {{ info.warning }}
-
-            </p>
-
-
-        </div>
-
-
-        <!-- ==========================================
-             Medical Disclaimer
-        ========================================== -->
-
-        <div class="disclaimer">
-
-
-            <strong>
-
-                ⚠️ Medical Disclaimer
-
-            </strong>
-
-
-            <p>
-
-                This application is an educational
-                AI prototype. The prediction generated
-                by this system is not a confirmed
-                medical diagnosis and should not replace
-                professional medical advice, examination,
-                or treatment.
-
-            </p>
-
-
-        </div>
-
-
-        <!-- ==========================================
-             Buttons
-        ========================================== -->
-
-        <div class="buttons">
-
-
-            <button
-                onclick="window.print()"
-            >
-
-                🖨️ Print Report
-
-            </button>
-
-
-            <a
-                href="{{ url_for('download_history_report', history_id=session.get('last_history_id')) }}"
-                class="primary-button"
-                id="downloadButton"
-            >
-
-                📄 Download PDF
-
-            </a>
-
-
-            <a
-                href="{{ url_for('diagnosis') }}"
-            >
-
-                🔄 New Diagnosis
-
-            </a>
-
-
-            <a
-                href="{{ url_for('history') }}"
-            >
-
-                📋 View History
-
-            </a>
-
-
-            <a
-                href="{{ url_for('dashboard') }}"
-            >
-
-                🏠 Dashboard
-
-            </a>
-
-
-        </div>
-
+        {% endif %}
 
     </div>
 
 
-</main>
+    <!-- ==========================================
+         Disease Information
+    =========================================== -->
+
+    <div class="card">
+
+        <h2>
+            About This Condition
+        </h2>
+
+        <p>
+            {{ info.description }}
+        </p>
 
 
-<footer>
+        <!-- ==========================================
+             Precautions
+        =========================================== -->
 
-    © 2026 AI Healthcare Assistant ·
-    Educational Project
+        <h2>
+            Precautions
+        </h2>
 
-</footer>
+        <ul class="precautions">
+
+            {% for precaution in info.precautions %}
+
+            <li>
+                {{ precaution }}
+            </li>
+
+            {% endfor %}
+
+        </ul>
+
+
+        <!-- ==========================================
+             Medical Warning
+        =========================================== -->
+
+        <div class="warning">
+
+            <strong>
+                Medical Disclaimer:
+            </strong>
+
+            <br>
+
+            {{ info.warning }}
+
+        </div>
+
+
+        <!-- ==========================================
+             Action Buttons
+        =========================================== -->
+
+        <div class="actions">
+
+
+            <!-- ==========================================
+                 Download PDF
+            =========================================== -->
+
+            {% if history_id %}
+
+            <a
+                class="btn primary"
+                href="{{ url_for(
+                    'download_history_report',
+                    history_id=history_id
+                ) }}"
+            >
+                Download PDF Report
+            </a>
+
+            {% endif %}
+
+
+            <!-- ==========================================
+                 View History
+            =========================================== -->
+
+            <a
+                class="btn"
+                href="{{ url_for('history') }}"
+            >
+                View History
+            </a>
+
+
+            <!-- ==========================================
+                 New Diagnosis
+            =========================================== -->
+
+            <a
+                class="btn"
+                href="{{ url_for('diagnosis') }}"
+            >
+                New Diagnosis
+            </a>
+
+
+            <!-- ==========================================
+                 Dashboard
+            =========================================== -->
+
+            <a
+                class="btn"
+                href="{{ url_for('dashboard') }}"
+            >
+                Dashboard
+            </a>
+
+        </div>
+
+    </div>
+
+
+</div>
 
 
 </body>
